@@ -1,0 +1,10 @@
+{
+  "auth": "AUTH_SERVICE",
+  "user": "USER_SERVICE",
+  "assessment": "ASSESSMENT_SERVICE",
+  "notification": "NOTIFICATION_SERVICE",
+  "general": "GENERAL_SERVICE",
+  "appointment": "APPOINTMENT_SERVICE",
+  "course": "COURSE_SERVICE"
+
+}

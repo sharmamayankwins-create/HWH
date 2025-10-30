@@ -1,0 +1,61 @@
+<!-- Footer -->
+<tr>
+  <td>
+    <table align="center" cellpadding="0" cellspacing="0" border="0" style="
+                max-width: 610px;
+                width: 100%;
+                background-color: #5c739d;
+                padding: 20px;
+                box-sizing: border-box;
+                border-radius: 0 0 8px 8px;
+              ">
+      <tbody>
+        <tr>
+          <td style="text-align: center">
+            <h3 style="color: #ffffff;font-size: 18px;font-weight: 600;margin: 0;">
+              Thank you for being a part of the <%= company_name %> community!
+            </h3>
+            <% for (let i=0; i < companyAddress.length; i++) { %>
+              <p style="color: #fff;font-size: 12px;font-weight: 400;text-align: center;margin: 10px 0 0;">
+                <strong><%= companyAddress[i].region %> : </strong>
+                <%= companyAddress[i].street_address %> &nbsp;<%= companyAddress[i].city %>,&nbsp;<%= companyAddress[i].state %>&nbsp;<%= companyAddress[i].zip_code%>&nbsp;<%= companyAddress[i].country %>
+              </p>
+            <% } %>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding-top: 15px; text-align: center">
+            <a href="<%= socialMediaLinks.YOUTUBE %>" target="_blank" style="margin: 0 5px">
+              <img src="<%= mediaUrl%>media/youtube.png" alt="YouTube" style="width: 30px; height: 30px" />
+            </a>
+            <a href="<%= socialMediaLinks.TWITTER %>" target="_blank" style="margin: 0 5px">
+              <img src="<%= mediaUrl%>media/twitter.png" alt="Twitter" style="width: 30px; height: 30px" />
+            </a>
+            <a href="<%= socialMediaLinks.LINKEDIN %>" target="_blank" style="margin: 0 5px">
+              <img src="<%= mediaUrl%>media/linkedin.png" alt="LinkedIn" style="width: 30px; height: 30px" />
+            </a>
+            <a href="<%= socialMediaLinks.AMAZON %>" target="_blank" style="margin: 0 5px">
+              <img src="<%= mediaUrl%>media/amazon.png" alt="Amazon" style="width: 30px; height: 30px" />
+            </a>
+            <a href="<%= socialMediaLinks.FACEBOOK %>" target="_blank" style="margin: 0 5px">
+              <img src="<%= mediaUrl%>media/facebook.png" alt="Facebook" style="width: 30px; height: 30px" />
+            </a>
+            <a href="<%= socialMediaLinks.PINTEREST %>" target="_blank" style="margin: 0 5px">
+              <img src="<%= mediaUrl%>media/pinterest.png" alt="Pinterest" style="width: 30px; height: 30px" />
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td style="text-align: center;color: #ffffff;font-size: 12px;font-weight: 600;margin-top: 12px;">
+            © 2025 <%= company_name %>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </td>
+</tr>
+</tbody>
+</table>
+</body>
+
+</html>

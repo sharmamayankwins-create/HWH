@@ -1,0 +1,147 @@
+<html>
+
+<head>
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300&display=swap" rel="stylesheet" />
+</head>
+
+<body style="
+      background-color: #f7f7f7 !important;
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+    ">
+  <table cellpadding="0" cellspacing="0" align="center" border="0" style="
+        max-width: 610px;
+        width: 100%;
+        margin: auto;
+        background-color: #f7f7f7;
+        color: #333;
+      ">
+    <tbody>
+      <!-- Header -->
+      <tr>
+        <td>
+          <table align="center" cellpadding="0" cellspacing="0" border="0" style="
+                max-width: 610px;
+                width: 100%;
+                background-color: #5c739d;
+                text-align: center;
+                padding: 10px 0;
+                border-radius: 8px 8px 0 0;
+              ">
+            <tr>
+              <td>
+                <img style="width: 65px" src="<%= mediaUrl %>media/hwh.png" alt="Happy Whole Human Logo" />
+                <h4 style="
+                      margin: 10px 0 0;
+                      color: #ffffff;
+                      letter-spacing: 1px;
+                      font-size: 28px;
+                      font-weight: 700;
+                    ">
+                  Appointment Confirmed!
+                </h4>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+
+      <!-- Body -->
+      <tr>
+        <td>
+          <div style="padding: 20px; background-color: #ffffff">
+            <h3 style="
+                  font-size: 18px;
+                  font-weight: 600;
+                  margin: 0 0 10px;
+                  color: #5c739d;
+                ">
+              Dear <%= user_name %>,
+            </h3>
+
+            <p style="
+                  margin: 0 0 10px;
+                  font-weight: 400;
+                  line-height: 22px;
+                  font-size: 14px;
+                  color: #000;
+                ">
+              We're happy to confirm your appointment for
+              <strong>HWH Assessment Results Report Review Session</strong> with
+              <!-- <strong><%= assessment_name %></strong> with -->
+
+              <strong>
+                <%= coach_name %>
+              </strong>.
+            </p>
+
+            <table style="
+                  width: 100%;
+                  margin: 15px 0;
+                  border-collapse: collapse;
+                  font-size: 14px;
+                ">
+              <tr>
+                <td style="
+                      padding: 8px;
+                      background-color: #f2f2f2;
+                      font-weight: 600;
+                    ">
+                  Date: <%= appointment_date %>
+                </td>
+              </tr>
+              <tr>
+                <td style="
+                      padding: 8px;
+                      background-color: #f2f2f2;
+                      font-weight: 600;
+                    ">
+                  Time: <%= appointment_time %>
+                </td>
+              </tr>
+              <tr>
+                <td style="
+                      padding: 8px;
+                      background-color: #f2f2f2;
+                      font-weight: 600;
+                    ">
+                  Timezone: <%= timezone %>
+                </td>
+              </tr>
+            </table>
+
+            <a href="<%= meeting_url %>" style="
+                  display: inline-block;
+                  padding: 12px 25px;
+                  color: #ffffff;
+                  background-color: #5c739d;
+                  text-decoration: none;
+                  border-radius: 4px;
+                  font-weight: 600;
+                  font-size: 14px;
+                ">
+              Join Your Session
+            </a>
+
+            <p style="
+                  margin: 20px 0 10px;
+                  font-weight: 400;
+                  line-height: 22px;
+                  font-size: 14px;
+                  color: #000;
+                ">
+              Please ensure you're on time to get the most out of your
+              session. If you have any questions or need to reschedule, please <a href="<%= loginUrl %>"
+                style="color: #007bff; text-decoration: none;">Click Here</a>.
+            </p>
+            <p style="color: #5c739d; font-size: 15px; font-weight: 600">
+              Best Regards,
+            </p>
+            <img style="width: 150px" src="<%= mediaUrl ?? '' %>media/happy-logo.png" alt="Happy Whole Human" />
+          </div>
+        </td>
+      </tr>
+
+      <!-- Footer is in partial/footer.ejs -->

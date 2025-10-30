@@ -1,0 +1,97 @@
+<html>
+
+<head>
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300&display=swap" rel="stylesheet" />
+</head>
+
+<body style="background-color: #f7f7f7 !important; margin: 0; padding: 0">
+  <table cellpadding="0" cellspacing="0" align="center" border="0" style="
+        max-width: 610px;
+        width: 100%;
+        margin: auto;
+        padding: 0;
+        background-color: #f7f7f7 !important;
+        color: #a4a4a4 !important;
+        font-family: 'Poppins', sans-serif !important;
+      ">
+    <tbody>
+      <tr>
+        <td>
+          <table align="center" cellpadding="0" cellspacing="0" border="0" style="
+                max-width: 610px;
+                width: 100%;
+                background-color: #5c739d;
+                text-align: center;
+                padding: 10px 0;
+                border-radius: 8px 8px 0 0;
+              ">
+            <tr>
+              <td>
+                <img style="width: 65px" src="<%=mediaUrl%>media/hwh.png" alt="Logo" />
+                <h4 style="
+                      margin: 0;
+                      color: #ffffff;
+                      letter-spacing: 2px;
+                      font-size: 30px;
+                      text-align: center;
+                      font-weight: 800;
+                    ">
+                  Appointment Completed!
+                </h4>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <div style="padding: 20px; background-color: #ffffff">
+            <h3 style="font-size: 18px; font-weight: 600; margin:0 0 10px;color: #5c739d">
+              Dear <%= user_name %>,
+            </h3>
+
+            <p style="
+                  color: #000;
+                  font-weight: 500;
+                  font-size: 13px;
+                  line-height: 22px;
+                  margin-top: 0;
+                ">
+              Thank you for completing a Happy Whole Human coaching session with
+              <strong>
+                <%= coach_name %>.
+              </strong>
+            </p>
+
+            <p style="
+                  color: #000;
+                  font-weight: 500;
+                  font-size: 13px;
+                  line-height: 22px;
+                  margin-top: 10px;
+                ">
+                We hope you found the session valuable and insightful. If you'd like to schedule another appointment or explore additional services, please visit your dashboard.
+            </p>
+            <p style="
+                  color: #000;
+                  font-weight: 500;
+                  font-size: 13px;
+                  line-height: 22px;
+                  margin-top: 10px;
+                ">
+              Please help us to improve our services by completing this brief Happy Whole Human Holistic Wellness
+              Coaching Customer Satisfaction Survey:
+              <a href="https://www.surveymonkey.com/s/P3J35XQ">https://www.surveymonkey.com/s/P3J35XQ</a>
+            </p>
+
+            <p style="color: #5c739d; font-size: 15px; font-weight: 600">
+              Best Regards,
+            </p>
+            <img style="width: 150px" src="<%= mediaUrl ?? '' %>media/happy-logo.png" alt="Happy Whole Human" />
+          </div>
+        </td>
+      </tr>
+
+      <!-- Footer is in partial/footer.ejs -->

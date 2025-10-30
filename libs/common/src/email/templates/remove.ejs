@@ -1,0 +1,127 @@
+<html>
+
+<head>
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+</head>
+
+<body style="background-color: #f7f7f7 !important">
+  <table cellpadding="0" cellspacing="0" align="center" border="0" style="
+        max-width: 610px;
+        width: 100%;
+        margin: auto;
+        padding: 0;
+        background-color: #f7f7f7 !important;
+        color: #a4a4a4 !important;
+        font-family: 'Poppins', sans-serif !important;
+      ">
+    <tbody>
+      <tr>
+        <td>
+          <table align="center" cellpadding="0" cellspacing="0" border="0" style="
+                max-width: 610px;
+                width: 100%;
+                background-color: #5c739d;
+                text-align: center;
+                padding: 10px 0;
+                border-radius: 8px 8px 0 0;
+              ">
+            <tbody>
+              <tr>
+                <td>
+                  <img style="width: 65px" src="<%= mediaUrl%>media/hwh.png" alt="image" />
+                  <h4 style="
+                        margin: 0;
+                        color: #ffffff;
+                        letter-spacing: 2px;
+                        font-size: 35px;
+                        font-weight: 800;
+                      ">
+                    Account Removed
+                  </h4>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <div style="
+                padding: 20px;
+                background-color: #ffffff;
+                border-radius: 0 0 0 0;
+              ">
+            <h3 style="
+                  font-size: 18px;
+                  font-weight: 600;
+                  margin: 0 0 10px;
+                  color: #5c739d;
+                ">
+              Dear <%= name %>,
+            </h3>
+            <p style="
+                  color: #000;
+                  margin: 0 0 10px;
+                  font-weight: 500;
+                  line-height: 22px;
+                  font-size: 13px;
+                ">
+             We're sorry to see you go! Your account has been removed from <%= company_name %>. 
+
+            <% if ( user_type && user_type === 'coach') { %>
+              If this was a mistake or you’d like to return, you can contact the admin.
+            <% } else { %>
+              If this was a mistake or you’d like to return, you can always sign up again.
+            <% } %>
+            </p>
+            <h4 style="
+                  color: #58585a;
+                  margin: 0 0 10px;
+                  font-size: 16px;
+                  font-weight: 600;
+                ">
+              What This Means:
+            </h4>
+            <p style="
+                  color: #000;
+                  margin: 0 0 20px;
+                  font-weight: 500;
+                  line-height: 22px;
+                  font-size: 13px;
+                ">
+              • Your data and account information have been deleted.<br />•
+              You will no longer have access to our services.<br />
+              <% if (user_type === 'coach') { %>
+              • If you wish to return, you will need to contact to admin.
+              <% } else { %>
+                • If you wish to return, you will need to create a new account.
+              <% } %>
+            </p>
+            <p style="
+                  color: #000;
+                  margin: 0 0 20px;
+                  font-weight: 500;
+                  line-height: 22px;
+                  font-size: 13px;
+                ">
+              If you have any questions, feel free to contact our support team at <strong>
+                <%=company_email%>
+              </strong>
+            </p>
+            <p style="
+                  color: #5c739d;
+                  margin: 10px 0 5px;
+                  font-size: 15px;
+                  font-weight: 600;
+                ">
+              Best Regards,
+            </p>
+            <img style="width: 150px" src="<%= mediaUrl%>media/happy-logo.png" alt="image" />
+          </div>
+        </td>
+      </tr>
+
+
+      <!-- Footer is in partial/footer.ejs -->

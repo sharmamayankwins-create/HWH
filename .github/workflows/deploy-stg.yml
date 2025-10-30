@@ -1,0 +1,231 @@
+name: build-deploy-staging
+ 
+on:
+  push:
+    branches:
+      - staging
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      IMAGE_NAME: ghcr.io/${{ github.repository_owner }}/hwh-be-stg
+
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      # 1. Checkout code
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      # 2. Create .env file with only KEYS
+      - name: Create .env file
+        run: |
+          echo "MONGO_URI=" >> .env
+          echo "PORT=" >> .env
+          echo "REDIS_HOST=" >> .env
+          echo "REDIS_PORT=" >> .env
+          echo "AWS_ACCESS_KEY_ID=" >> .env
+          echo "AWS_SECRET_ACCESS_KEY=" >> .env
+          echo "AWS_REGION=" >> .env
+          echo "AWS_BUCKET_NAME=" >> .env
+          echo "JWT_SECRET=" >> .env
+          echo "TOKEN_EXPIRE_IN=" >> .env
+          echo "REFRESH_TOKEN_EXPIRE_IN=" >> .env
+          echo "GOOGLE_TRANSLATION_API_KEY=" >> .env
+          echo "MAIL_HOST=" >> .env
+          echo "MAIL_PORT=" >> .env
+          echo "MAIL_USER=" >> .env
+          echo "MAIL_PASS=" >> .env
+          echo "LOGIN_URL=" >> .env
+          echo "RESET_PASSWORD_URL=" >> .env
+          echo "VERIFY_EMAIL_URL=" >> .env
+          echo "MEDIA_URL=" >> .env
+          echo "STRIPE_PUBLIC_KEY=" >> .env
+          echo "STRIPE_SECRET_KEY=" >> .env
+          echo "REDIRECT_TO_APP_URL=" >> .env
+          echo "GOOGLE_CLIENT_ID=" >> .env
+          echo "GOOGLE_CLIENT_SECRET=" >> .env
+          echo "REDIRECT_CALLBACK_URI=" >> .env
+          echo "REDIRECT_URI=" >> .env
+          echo "TOKEN_URL=" >> .env
+          echo "FACEBOOK_APP_ID=" >> .env
+          echo "FACEBOOK_APP_SECRET=" >> .env
+          echo "FACEBOOK_CALLBACK_URL=" >> .env
+          echo "LINKEDIN_CLIENT_ID=" >> .env
+          echo "LINKEDIN_CLIENT_SECRET=" >> .env
+          echo "LINKEDIN_CALLBACK_URL=" >> .env
+          echo "APPLE_CLIENT_ID=" >> .env
+          echo "APPLE_TEAM_ID=" >> .env
+          echo "APPLE_KEY_ID=" >> .env
+          echo "APPLE_CALLBACK_URL=" >> .env
+          echo "APPLE_PRIVATE_KEY=" >> .env
+          echo "KEY_FILE_PATH=" >> .env
+          echo "STRIPE_PUBLIC_KEY=" >> .env
+          echo "STRIPE_SECRET_KEY=" >> .env
+          echo "CHROMIUM_WS=" >> .env
+          echo "NODE_ENV=" >> .env
+          echo "SESSION_SECRET=" >> .env
+          echo "GOOGLE_CALENDAR_REDIRECT_URI=" >> .env
+          echo "FACEBOOK_APP_NAME=" >> .env
+          echo "COMPANY_NAME=" >> .env
+          echo "ALLOWED_ORIGINS=" >> .env
+          echo "API_URL=" >> .env
+          echo "APP_URL=" >> .env
+          echo "GOOGLE_CALLBACK_URI=" >> .env
+
+      # 3. Log in to GitHub Container Registry
+      - name: Log in to GitHub Container Registry (GHCR)
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      
+      # 4. Build & Push Docker Image to GHCR
+      - name: Build and Push Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ env.IMAGE_NAME }}:latest
+            ${{ env.IMAGE_NAME }}:${{ github.sha }}
+            
+      # 5. Log out of GHCR
+      - name: Log out of GHCR
+        run: docker logout ghcr.io
+      
+      # 6. Masking the secrets
+      - name: Mask secrets
+        run: |
+          echo "::add-mask::${{ secrets.HOST_STG }}"
+          echo "::add-mask::${{ secrets.USER_STG }}"
+          echo "::add-mask::${{ secrets.KEY_STG }}"
+          echo "::add-mask::${{ secrets.GITHUB_TOKEN }}"
+          echo "::add-mask::${{ secrets.MONGO_URI_STG }}"
+          echo "::add-mask::${{ secrets.PORT_STG }}"
+          echo "::add-mask::${{ secrets.REDIS_HOST_STG }}"
+          echo "::add-mask::${{ secrets.REDIS_PORT_STG }}"
+          echo "::add-mask::${{ secrets.AWS_ACCESS_KEY_ID_STG }}"
+          echo "::add-mask::${{ secrets.AWS_SECRET_ACCESS_KEY_STG }}"
+          echo "::add-mask::${{ secrets.AWS_REGION_STG }}"
+          echo "::add-mask::${{ secrets.AWS_BUCKET_NAME_STG }}"
+          echo "::add-mask::${{ secrets.JWT_SECRET_STG }}"
+          echo "::add-mask::${{ secrets.TOKEN_EXPIRE_IN_STG }}"
+          echo "::add-mask::${{ secrets.REFRESH_TOKEN_EXPIRE_IN_STG }}"
+          echo "::add-mask::${{ secrets.GOOGLE_TRANSLATION_API_KEY_STG }}"
+          echo "::add-mask::${{ secrets.MAIL_HOST_STG }}"
+          echo "::add-mask::${{ secrets.MAIL_PORT_STG }}"
+          echo "::add-mask::${{ secrets.MAIL_USER_STG }}"
+          echo "::add-mask::${{ secrets.MAIL_PASS_STG }}"
+          echo "::add-mask::${{ secrets.LOGIN_URL_STG }}"
+          echo "::add-mask::${{ secrets.RESET_PASSWORD_URL_STG }}"
+          echo "::add-mask::${{ secrets.VERIFY_EMAIL_URL_STG }}"
+          echo "::add-mask::${{ secrets.MEDIA_URL_STG }}"
+          echo "::add-mask::${{ secrets.STRIPE_PUBLIC_KEY_STG }}"
+          echo "::add-mask::${{ secrets.STRIPE_SECRET_KEY_STG }}"
+          echo "::add-mask::${{ secrets.REDIRECT_TO_APP_URL_STG }}"
+          echo "::add-mask::${{ secrets.GOOGLE_CLIENT_ID_STG }}"
+          echo "::add-mask::${{ secrets.GOOGLE_CLIENT_SECRET_STG }}"
+          echo "::add-mask::${{ secrets.REDIRECT_CALLBACK_URI_STG }}"
+          echo "::add-mask::${{ secrets.TOKEN_URL_STG }}"
+          echo "::add-mask::${{ secrets.FACEBOOK_APP_ID_STG }}"
+          echo "::add-mask::${{ secrets.FACEBOOK_APP_SECRET_STG }}"
+          echo "::add-mask::${{ secrets.FACEBOOK_CALLBACK_URL_STG }}"
+          echo "::add-mask::${{ secrets.APPLE_CLIENT_ID_STG }}"
+          echo "::add-mask::${{ secrets.APPLE_TEAM_ID_STG }}"
+          echo "::add-mask::${{ secrets.APPLE_KEY_ID_STG }}"
+          echo "::add-mask::${{ secrets.APPLE_CALLBACK_URL_STG }}"
+          echo "::add-mask::${{ secrets.APPLE_PRIVATE_KEY_STG }}"
+          echo "::add-mask::${{ secrets.NODE_ENV_STG }}"
+          echo "::add-mask::${{ secrets.SESSION_SECRET_STG }}"
+          echo "::add-mask::${{ secrets.GOOGLE_CALENDAR_REDIRECT_URI_STG }}"
+          echo "::add-mask::${{ secrets.FACEBOOK_APP_NAME_STG }}"
+          echo "::add-mask::${{ secrets.COMPANY_NAME_STG }}"
+          echo "::add-mask::${{ secrets.ALLOWED_ORIGINS_STG }}"
+          echo "::add-mask::${{ secrets.CHROMIUM_WS_STG }}"
+          echo "::add-mask::${{ secrets.APP_URL_STG }}"
+          echo "::add-mask::${{ secrets.GOOGLE_CALLBACK_URI_STG }}"
+          echo "::add-mask::${{ secrets.API_URL_STG }}"
+
+
+      # 7. Deploy on Droplet via SSH
+      - name: SSH and Deploy on Droplet
+        uses: webfactory/ssh-agent@v0.9.1
+        with:
+          ssh-private-key: ${{ secrets.KEY_STG }}
+
+      # 8. Deploy on Droplet
+      - name: Deploy on Droplet
+        run: |
+          ssh -o StrictHostKeyChecking=no -p 22 ${{ secrets.USER_STG }}@${{ secrets.HOST_STG }} << EOF
+            IMAGE_NAME=ghcr.io/${{ github.repository_owner }}/hwh-be-stg:latest
+
+            echo "Logging in to GHCR..."
+            echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.repository_owner }} --password-stdin
+
+            echo "Pulling latest image..."
+            docker pull \$IMAGE_NAME
+
+            echo "Stopping old container (if exists)..."
+            docker rm -f hwh-be-stg || true
+
+            echo "Running new container..."
+              docker run -d \
+                --name hwh-be-stg \
+                --network root_hwh-network \
+                --restart unless-stopped \
+                -p 3000:3000 \
+                -e MONGO_URI="${{ secrets.MONGO_URI_STG }}" \
+                -e PORT="${{ secrets.PORT_STG }}" \
+                -e REDIS_HOST="${{ secrets.REDIS_HOST_STG }}" \
+                -e REDIS_PORT="${{ secrets.REDIS_PORT_STG }}" \
+                -e AWS_ACCESS_KEY_ID="${{ secrets.AWS_ACCESS_KEY_ID_STG }}" \
+                -e AWS_SECRET_ACCESS_KEY="${{ secrets.AWS_SECRET_ACCESS_KEY_STG }}" \
+                -e AWS_REGION="${{ secrets.AWS_REGION_STG }}" \
+                -e AWS_BUCKET_NAME="${{ secrets.AWS_BUCKET_NAME_STG }}" \
+                -e JWT_SECRET="${{ secrets.JWT_SECRET_STG }}" \
+                -e TOKEN_EXPIRE_IN="${{ secrets.TOKEN_EXPIRE_IN_STG }}" \
+                -e REFRESH_TOKEN_EXPIRE_IN="${{ secrets.REFRESH_TOKEN_EXPIRE_IN_STG }}" \
+                -e GOOGLE_TRANSLATION_API_KEY="${{ secrets.GOOGLE_TRANSLATION_API_KEY_STG }}" \
+                -e MAIL_HOST="${{ secrets.MAIL_HOST_STG }}" \
+                -e MAIL_PORT="${{ secrets.MAIL_PORT_STG }}" \
+                -e MAIL_USER="${{ secrets.MAIL_USER_STG }}" \
+                -e MAIL_PASS="${{ secrets.MAIL_PASS_STG }}" \
+                -e LOGIN_URL="${{ secrets.LOGIN_URL_STG }}" \
+                -e RESET_PASSWORD_URL="${{ secrets.RESET_PASSWORD_URL_STG }}" \
+                -e VERIFY_EMAIL_URL="${{ secrets.VERIFY_EMAIL_URL_STG }}" \
+                -e MEDIA_URL="${{ secrets.MEDIA_URL_STG }}" \
+                -e STRIPE_PUBLIC_KEY="${{ secrets.STRIPE_PUBLIC_KEY_STG }}" \
+                -e STRIPE_SECRET_KEY="${{ secrets.STRIPE_SECRET_KEY_STG }}" \
+                -e REDIRECT_TO_APP_URL="${{ secrets.REDIRECT_TO_APP_URL_STG }}" \
+                -e GOOGLE_CLIENT_ID="${{ secrets.GOOGLE_CLIENT_ID_STG }}" \
+                -e GOOGLE_CLIENT_SECRET="${{ secrets.GOOGLE_CLIENT_SECRET_STG }}" \
+                -e REDIRECT_CALLBACK_URI="${{ secrets.REDIRECT_CALLBACK_URI_STG }}" \
+                -e TOKEN_URL="${{ secrets.TOKEN_URL_STG }}" \
+                -e FACEBOOK_APP_ID="${{ secrets.FACEBOOK_APP_ID_STG }}" \
+                -e FACEBOOK_APP_SECRET="${{ secrets.FACEBOOK_APP_SECRET_STG }}" \
+                -e FACEBOOK_CALLBACK_URL="${{ secrets.FACEBOOK_CALLBACK_URL_STG }}" \
+                -e APPLE_CLIENT_ID="${{ secrets.APPLE_CLIENT_ID_STG }}" \
+                -e APPLE_TEAM_ID="${{ secrets.APPLE_TEAM_ID_STG }}" \
+                -e APPLE_KEY_ID="${{ secrets.APPLE_KEY_ID_STG }}" \
+                -e APPLE_CALLBACK_URL="${{ secrets.APPLE_CALLBACK_URL_STG }}" \
+                -e APPLE_PRIVATE_KEY="${{ secrets.APPLE_PRIVATE_KEY_STG }}" \
+                -e NODE_ENV="${{ secrets.NODE_ENV_STG }}" \
+                -e SESSION_SECRET="${{ secrets.SESSION_SECRET_STG }}" \
+                -e GOOGLE_CALENDAR_REDIRECT_URI="${{ secrets.GOOGLE_CALENDAR_REDIRECT_URI_STG }}" \
+                -e FACEBOOK_APP_NAME="${{ secrets.FACEBOOK_APP_NAME_STG }}" \
+                -e COMPANY_NAME="${{ secrets.COMPANY_NAME_STG }}" \
+                -e ALLOWED_ORIGINS="${{ secrets.ALLOWED_ORIGINS_STG }}" \
+                -e CHROMIUM_WS="${{ secrets.CHROMIUM_WS_STG }}" \
+                -e API_URL="${{ secrets.API_URL_STG }}" \
+                -e APP_URL="${{ secrets.APP_URL_STG }}" \
+                -e GOOGLE_CALLBACK_URI="${{ secrets.GOOGLE_CALLBACK_URI_STG }}" \
+                "$IMAGE_NAME"
+
+            echo "Pruning unused images..." 
+            docker image prune -f
+          EOF

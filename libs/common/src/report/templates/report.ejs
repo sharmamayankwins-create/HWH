@@ -1,0 +1,3130 @@
+<% let pageNo = 2; %>
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <title>HAPPY WHOLE HUMAN</title>
+    <meta name="viewport" content="width = device-width, initial-scale = 1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+   <style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Quicksand:wght@300..700&display=swap');
+</style>
+    <script
+      type="text/javascript"
+      src="https://www.gstatic.com/charts/loader.js"
+    ></script>
+
+    <style>
+      * {
+        font-family: Arial, sans-serif !important;
+        font-optical-sizing: auto;
+        font-style: normal;
+        box-sizing: border-box;
+        
+      }
+      body{
+        background-color: white !important;
+      }
+      .cover-head::before {
+          content: "";
+          position: absolute;
+          top: 20px;
+          left: 0;
+          width: 6px;
+          height: 100%;
+          background-color: white;
+      }
+
+     
+
+      .growth-wrapper {
+      max-width: 100%; 
+      margin: 0 auto;
+    }
+ 
+    .growth-areas {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      width: 100%;
+    }
+ 
+    .growth-item {
+      flex: 1 1 30%;
+      min-width: 150px;
+      margin: 20px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+     .growth-item:nth-child(1) {
+      margin-left: -60px; /* Padding left for 1st item */
+    }
+    .growth-item:nth-child(3) {
+      margin-right: -60px; /* Padding left for 3rd item */
+    }
+ 
+    .growth-item:nth-child(4) {
+      padding-left: 60px; /* Padding left for 4th item */
+    }
+ 
+    .growth-item:nth-child(5) {
+      padding-right: 40px; /* Padding right for 5th item */
+    }
+ 
+    .growth-percent {
+      font-size: 4.0rem;
+      color: #eec317;
+    }
+ 
+    .growth-label {
+      margin-top: 10px;
+      font-size: 16px;
+      text-align: center;
+      color: #000000;
+      word-break: keep-all;  
+      overflow-wrap: break-word; 
+      width: 175px;
+    }
+
+  .chart-row {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-height: 120px;
+  }
+
+  .chart-box {
+    flex: 1;
+    max-width: calc(20% - 16px); /* Max 5 per row */
+    min-width: 120px;
+    background-color: white; /* for visibility */
+    border-radius: 8px;
+  }
+  
+  .logo-wrapper{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    justify-content: flex-end;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    right: -70px;
+    z-index: 9;
+  }
+
+    </style>
+  </head>
+
+  <body style="margin: 0; width: 100%; height: 100%; background-color: #525659">
+    <!-- /* ---------------------------------------------------------------------
+                            Cover Page   
+    --------------------------------------------------------------------- */ -->
+    <% const a = 0; %>
+    <div
+      style="
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background-color: #000000;
+        width: 960px;
+        min-height: 100vh;
+        font-family: Poppins, sans-serif !important;
+        margin: 0 auto;
+        padding: 20px 100px 80px;
+        box-sizing: border-box;
+        position: relative;
+      "
+    >
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          gap: 20px;
+          width: 100%;
+          position: relative;
+        "
+      >
+        <h1
+        class="cover-head"
+          style="
+            font-family: Poppins, sans-serif !important;
+            color: #ffffff;
+            font-size: 82px;
+            letter-spacing: 1px;
+            margin: 0;
+            padding-left: 60px;
+            line-height: 115px;
+            position: relative;
+          "
+        >
+           <span style="font-weight: 800; font-size: 80px;">YOUR</span><br />
+          <span style="font-weight: 100; font-size: 88px; font-family: Poppins, sans-serif !important;">
+            <% companyDetail?.companyName?.split(" ").forEach(word => { %> <%= word
+            %><br />
+            <% }) %>
+         <div
+          id="nameWrapper"
+          style="
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 3;
+            font-weight: bold;
+            color: #ffffff;
+            font-size: 82px;
+            line-height: 1.2;
+          "
+          >
+          <span id="nameText" style="text-transform: uppercase; font-size: 82px; font-weight: 800;">
+            <span id="nameText" style="text-transform: uppercase; font-size: 82px; font-weight: 800;">
+              Holistic  Wellness
+          </span>
+          </span>
+        </div>
+          <span style="font-weight: 100; font-family: Poppins, sans-serif !important; font-size: 88px;">HANDBOOK</span>
+        </h1>
+        <% if( coBrandingData?.logo && coBrandingData?.logo != "") { %>
+        <div class="logo-wrapper">
+          <div style="">
+              <img
+                  style="
+                    max-width: 170px; border-right: 2px solid white; padding-right: 20px;"
+                    src="<%= coBrandingData?.logo %>"
+                    alt="Co-branding logo"
+                />
+          </div>
+          <div style="">
+        <img
+              style="
+              max-width: 170px; padding-right: 20px;"
+              src="<%= mediaUrl %><%= companyDetail?.pdfConfig?.companyLogo %>"
+              alt="HWH logo"
+            />
+          </div>
+        </div>
+         <% } else{ %>
+         <div>
+            <img
+                  style="
+                  max-width: 170px; padding-right: 0;"
+                  src="<%= mediaUrl %><%= companyDetail?.pdfConfig?.companyLogo %>"
+                  alt="HWH logo"
+                />
+          </div>
+          <% } %>
+      </div>
+
+      <div style="display: block; margin-top: 80px">
+        <h3
+          style="
+            font-family: Poppins;
+            color: #ffffff;
+            font-size: 42px;
+            margin: 0 0 20px;
+            font-weight: 700;
+            text-align: center;
+          "
+        >
+          <%= assessmentDetail?.firstName %> <%= assessmentDetail?.lastName %>
+        </h3>
+        <h4
+          style="
+            font-family: Poppins;
+            color: #ffffff;
+            margin: 0;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-align: center;
+            font-size: 26px;
+          "
+        >
+          <%= new Date(assessmentDetail?.completedAt).toLocaleString('en-US', { month: 'long', year: 'numeric' }) %>
+
+        </h4>
+        <div
+        style="
+          background-color: #000000;
+          text-align: center;
+          justify-content: center;
+          grid-gap: 20px;
+          display: flex;
+          width: 100%;
+        "
+      >
+   
+
+      </div>
+      </div>
+    </div>
+     <!-- /* ---------------------------------------------------------------------
+                            Lisa Note  
+    --------------------------------------------------------------------- */ -->
+   
+    <div
+    style="
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        background-color: #ffffff;
+        padding: 40px 40px 70px 40px;
+        min-height: calc(100vh - 110px);
+        position: relative;
+      "
+    >
+      <div style="display: block; padding: 35px; position: relative">
+        <span
+          style="
+            background-color: rgb(83, 66, 53);
+            background-image: linear-gradient(
+              to right,
+              rgb(91, 116, 159) 0%,
+              rgb(91, 116, 159) 26%,
+              rgb(83, 66, 53) 24%,
+              rgb(83, 66, 53) 45%,
+              rgb(202, 125, 30) 30%,
+              rgb(202, 125, 30) 63%,
+              rgb(181, 156, 103) 25%,
+              rgb(181, 156, 103) 82%,
+              rgb(60, 96, 91) 50%,
+              rgb(60, 96, 91) 100%
+            );
+            height: 200px;
+            width: 100%;
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 0;
+          "
+        ></span>
+        <span
+          style="
+            background-color: rgb(83, 66, 53);
+            background-image: linear-gradient(
+              to bottom,
+              rgb(83, 66, 53) 0%,
+              rgb(83, 66, 53) 33%,
+              rgb(202, 125, 30) 32%,
+              rgb(202, 125, 30) 65%,
+              rgb(181, 156, 103) 50%,
+              rgb(181, 156, 103) 100%
+            );
+            width: 100%;
+            display: block;
+            position: absolute;
+            top: 200px;
+            left: 0;
+            z-index: 0;
+            bottom: 200px;
+          "
+        ></span>
+        <div
+         style="
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background-color: #ffffff;
+            z-index: 9;
+            padding: 80px 100px 0px 140px;
+            min-height: calc(100vh - 180px);
+          
+          "
+        >
+          <div style="display: flex; grid-gap: 25px">
+            <div style="display: inline-flex; width: 180px">
+              <img
+                style="max-width: 100%"
+                src="<%= mediaUrl %><%= companyDetail?.pdfConfig?.lisa %>"
+                alt="Lisa Image"
+              />
+            </div>
+            <div style="display: flex; flex-direction: column; padding-top: 40px;">
+              <h2
+                style="
+                  color: #f0921f;
+                  font-size: 79px;
+                  margin: 0 ;
+                  padding-bottom: 10px;
+                  font-weight: 700;
+                "
+              >
+                Welcome!
+              </h2>
+              <h5
+                style="
+                  border-top: 2px solid #adadad;
+                  color: #333333;
+                  display: inline-block;
+                  width: max-content;
+                  margin: 10px 0 15px;
+                  padding: 10px 0;
+                  font-family: Poppins;
+                  font-size: 30px;
+                  line-height: 42px;
+                  font-weight: 500;
+                  letter-spacing: 2px;
+                "
+              >
+                D R . L I S A &nbsp; L E I T
+              </h5>
+              <p
+                style="
+                  color: #4c4949;
+                  margin: 0;
+                  font-family: Poppins;
+                  font-size: 15px;
+                "
+              >
+                H W H &nbsp; F O U N D E R
+              </p>
+            </div>
+          </div>
+          <br />
+          <div style=" color: #000000; font-weight: 500; position: relative">
+            <img
+              style="position: absolute; left: -80px; top: 14px"
+              src="<%= mediaUrl %><%= companyDetail?.pdfConfig?.quotes %>"
+              alt="quote"
+            />
+            <p id="intro-p1" style="font-size: 17px; line-height: 20px; font-weight: 500;  color:  #1d1c1c;"></p>
+            <p id="intro-p2" style="font-size: 17px; line-height: 20px; font-weight: 500;  color:  #1d1c1c;"></p>
+            <p id="intro-p3" style="font-size: 17px; line-height: 20px; font-weight: 500;  color:  #1d1c1c;"></p>
+            <p id="intro-p4" style="font-size: 17px; line-height: 20px; font-weight: 500;   margin-bottom:0px; color:  #1d1c1c;"></p>
+            <p id="intro-p5" style="font-size: 17px; margin-top:0px; color:  #1d1c1c;"></p>
+            <p style="margin-top: 50px;">
+              <img
+                src="<%= mediaUrl %><%= companyDetail?.pdfConfig?.signature %>"
+                alt="signature"
+              />
+            </p>
+            <p
+              style="
+                margin-bottom: 0;
+                font-family: Poppins;
+                color: #000000;
+                font-weight: 600;
+                font-size: 16px;
+              ">
+              Dr. Lisa Leit
+            </p>
+            <p style="">
+                <a href="https://www.linkedin.com/in/lisaleit"><img 
+                style="width: 100%; object-fit: contain;width:100px"
+                  src="<%= mediaUrl %><%= companyDetail?.pdfConfig?.linkedin %>"
+                  alt="linkedin Images"/>
+                </a>
+            </p>
+          </div>
+        </div>
+
+        <span
+          style="
+            background-image: linear-gradient(
+              to right,
+              rgb(60, 96, 91) 0%,
+              rgb(60, 96, 91) 26%,
+              rgb(83, 66, 53) 24%,
+              rgb(83, 66, 53) 45%,
+              rgb(202, 125, 30) 30%,
+              rgb(202, 125, 30) 63%,
+              rgb(181, 156, 103) 25%,
+              rgb(181, 156, 103) 82%,
+              rgb(91, 116, 159) 50%,
+              rgb(91, 116, 159) 100%
+            );
+            height: 200px;
+            width: 100%;
+            display: block;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            z-index: 0;
+          "
+        ></span>
+        
+      </div>
+       <!-- copyright -->
+        <div
+          style="
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            grid-gap: 20px;
+            position: absolute;
+            bottom: 15px;
+            z-index: 10;
+            width: calc(100% - 80px)
+          "
+        >
+          <p style=" color: #000000; font-weight: 400; margin: 0; font-size: 12px; font-style: italic; padding-left: 20px;">
+             Copyright ©2016,&nbsp;<%= companyDetail?.companyName %>. All rights reserved.
+          </p>
+          <span style=" color: #000000; font-weight: 500; font-size: 12px; font-weight: 400; font-style: italic;  padding-right: 60px;"> Page <%= pageNo++ %></span>
+        </div>
+ 
+  
+    </div>
+        <!-- /* ---------------------------------------------------------------------
+                           Overview 
+    --------------------------------------------------------------------- */ -->
+    <div
+      style="
+       display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        background-color: #ffffff;
+        padding: 50px 0px 70px 0px;
+        min-height: calc(100vh - 120px);
+        position: relative;
+      "
+    >
+           <!-- 1st div for intro & image of hoilistgram -->
+          <div style="display: flex; grid-gap:30px;padding:0 50px">
+            <div style="padding-top:10px;">
+              <img
+                src="<%= mediaUrl %><%= companyDetail?.pdfConfig?.holistogram %>"
+                height="100px"
+                alt="holistogram"
+                style="object-fit: contain; width:250px"
+              />
+            </div>
+            <div  style="padding: 0px 20px 0px 30px;">
+              <p style="line-height: 1.2rem; font-size: 15px;">
+                <%= assessmentDetail?.firstName %>, here is an overview of your results from the <%= assessmentDetail?.assessmentName?.en %> showing how you are doing in all 28 HWH
+                dimensions of well-being. Scores of 75% and above are presented in green as Happy Whole Human strength areas and scores below 75% are
+                highlighted in yellow as growth areas. The following pages of your
+                report contain customized feedback and links to interactive landing
+                pages designed to help you improve your life and relationships across the board.
+              </p>
+            </div>
+          </div> 
+          <!-- first div ends here -->
+          <!-- 2nd div for intro & image of hoilistgram -->
+            <div>
+            <% for (let i = 0; i < data?.length; i++) { %>
+              <div id="chart-main" style="display: flex; width: 100%;">
+                
+                <!-- Left vertical tab -->
+                <div style="
+                  background-color: <%= data[i]?.colorCode %>;  
+                  width: 8%; 
+                  writing-mode: vertical-rl; 
+                  transform: rotate(180deg);
+                  display: flex; 
+                  font-size: 14px;
+                  align-items: end; 
+                  justify-content: center;
+                  color: white;
+                 padding:30px 20px;
+            
+                ">
+                  <%= data[i]?.category?.en %>
+                </div>
+
+                <!-- Center content -->
+                <div class="donut-center-wrapper" style="
+                  background-color: white;
+                  width: 90%; 
+                  display: flex; 
+                  align-items: center; 
+                  justify-content: center; 
+                  color: white;
+                  font-size: 18px;
+                  <%= i == 0  ? 'padding: 10px 20px 35px 20px;' : 'padding: 20px;' %>
+                  <%= i === data.length - 1 ? '' : 'border-bottom: 1px solid #eee;' %>
+                " >
+                   <div class="charts-wrapper" >
+                      <% const charts = data?.[i]?.dimensions || []; %>
+                      <% const total = charts.length; %>
+
+                        <% if (total < 7 && total!==5) { %>
+                          <!-- Single row for less than 7 charts -->
+                          <div class="chart-row"  style="flex-wrap: nowrap;">
+                            <% for (let d = 0; d < total; d++) { %>
+                                   <div class="chart-box" style="position: relative; width: 100px; height: 100px;">
+                                    <div id="donutchart_<%= i %>_<%= d %>" style="width: 100%; height: 100%;"></div>
+                                    <div class="center-text" id="centertext_<%= i %>_<%= d %>" style="
+                                      position: absolute;
+                                      top: 50%;
+                                      left: 50%;
+                                      transform: translate(-50%, -50%);
+                                      font-size: 18px;
+                                      font-weight: 700;
+                                      color: #000;
+                                      pointer-events: none;
+                                      
+                                    ">--</div>
+                                    <div class="chart-label" style="
+                                        transform: translateX(-50%);
+                                        font-size: 13px;
+                                        color: #000;
+                                        text-align: center;
+                                        margin-left: 50%; 
+                                        padding-top: 5px;
+                                        padding-bottom: 0px;
+                                        width: 125px;
+                                        word-break: keep-all;  
+                                        overflow-wrap: break-word; 
+                                        line-height: 1.2;
+                                      ">
+                                        <%= data?.[i]?.dimensions?.[d]?.name?.en %>
+                                      </div>
+                                </div>
+                            <% } %>
+                          </div>
+                        <% } else { %>
+                           <!-- <% if (total >= 5) { %> -->
+                            <div class="chart-row" style="gap:32px;">
+                              <% for (let d = 0; d < 5; d++) { %>
+                                <!-- <% if (charts[d]) { %> -->
+                                    <div class="chart-box" style="position: relative; width: 100px; height: 100px;">
+                                       <div id="donutchart_<%= i %>_<%= d %>" style="width: 100%; height: 100%;"></div>
+                                        <div class="center-text" id="centertext_<%= i %>_<%= d %>" style="
+                                          position: absolute;
+                                          top: 50%;
+                                          left: 50%;
+                                          transform: translate(-50%, -50%);
+                                          font-size: 18px;
+                                          font-weight: 700;
+                                          color: #000;
+                                          pointer-events: none;
+                                        ">--</div>
+                                      <!-- Bottom Label Text -->
+                                          <div class="chart-label" style="
+                                          
+                                          transform: translateX(-50%);
+                                          font-size: 13px;
+                                          color: #000;
+                                          padding-top:5px;
+                                          text-align: center;
+                                          margin-left: 50%; 
+                                          width: 140px;
+                                          word-break: keep-all;  
+                                          overflow-wrap: break-word; 
+                                          line-height: 1.2;
+                                        ">
+                                          <%= data?.[i]?.dimensions?.[d]?.name?.en %>
+                                        </div>
+                                  </div>
+                                <!-- <% } %> -->
+                              <% } %>
+                            </div>
+                          <!-- <% } %> -->
+
+                           <!-- <% if (total > 5) { %> 10 charts -->
+                            <div class="chart-row" style="gap:32px; padding-bottom:5px;margin-top:15px;">
+                              <% for (let d = 5; d < total; d++) { %>
+                                <!-- <% if (charts[d]) { %> -->
+                                   <div class="chart-box" style="position: relative; width: 100px; height: 100px; margin-top:15px">
+                              
+                                    <div id="donutchart_<%= i %>_<%= d %>" style="width: 100%; height: 100%;"></div>
+                                    <div class="center-text" id="centertext_<%= i %>_<%= d %>" style="
+                                      position: absolute;
+                                      top: 50%;
+                                      left: 50%;
+                                      transform: translate(-50%, -50%);
+                                      font-size: 18px;
+                                      font-weight: 700;
+                                      color: #000;
+                                      pointer-events: none;
+                                    ">--</div>
+                                      <!-- Bottom Label Text -->
+                                       <div class="chart-label" style="
+                                        transform: translateX(-50%);
+                                        font-size: 13px;
+                                        padding-top:5px;
+                                        color: #000;
+                                        text-align: center;
+                                        margin-left: 50%; 
+                                        width: 140px;
+                                        word-break: keep-all;  
+                                        overflow-wrap: break-word; 
+                                          line-height: 1.2;
+                                      ">
+                                        <%= data?.[i]?.dimensions?.[d]?.name?.en %>
+                                      </div>
+                                      
+                                  
+                                </div>
+                                <% } %>
+                              <!-- <% } %> -->
+                            </div>
+                          <!-- <% } %> -->
+                        <% } %>
+                    </div>
+                    <!-- internal div for graphs ends here -->
+                
+                </div>
+
+                <!-- Right vertical tab -->
+                <div style="
+                  background-color: <%= data[i]?.colorCode %>; 
+                  width: 5%; 
+                  writing-mode: vertical-rl; 
+                  transform: rotate(180deg);
+                  display: flex; 
+                  font-size: 14px;
+                  display: flex; 
+                  align-items: center; 
+                  justify-content: center;
+                  color: white;
+                  padding:30px 20px;
+              
+                ">
+                <%= data[i]?.category?.en %>
+                </div>
+
+              </div>
+            <% } %>
+          </div>
+          <!-- 2nd div ends here -->
+
+        <!-- copyright -->
+        <div
+          style="
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            grid-gap: 20px;
+            position: absolute;
+            bottom: 15px;
+            z-index: 10;
+            width: calc(100% - 80px)
+          "
+        >
+          <p style=" color: #000000; font-weight: 400; margin: 0; font-size: 12px; font-style: italic; padding-left: 60px;">
+             Copyright ©2016,&nbsp;<%= companyDetail?.companyName %>. All rights reserved.
+          </p>
+          <span style=" color: #000000; font-weight: 500; font-size: 12px; font-weight: 400; font-style: italic;  padding-right: 60px;"> Page <%= pageNo++ %></span>
+        </div>
+        <!-- copyright ends here -->
+
+    </div>
+
+
+<!-- /* ---------------------------------------------------------------------
+                            Relationship balance Data
+    --------------------------------------------------------------------- */ -->
+   
+        <div
+          style="
+              display: flex;
+              flex-direction: column;
+              justify-content: flex-start;
+              background-color: #ffffff;
+              padding: 40px 40px 70px 40px;
+              min-height: calc(100vh - 110px);
+              position: relative;
+            "
+          >
+            <div style="display: block; padding: 35px; position: relative">
+              <span
+                style="
+                  background-color: rgb(83, 66, 53);
+                  background-image: linear-gradient(
+                    to right,
+                    rgb(91, 116, 159) 0%,
+                    rgb(91, 116, 159) 26%,
+                    rgb(83, 66, 53) 24%,
+                    rgb(83, 66, 53) 45%,
+                    rgb(202, 125, 30) 30%,
+                    rgb(202, 125, 30) 63%,
+                    rgb(181, 156, 103) 25%,
+                    rgb(181, 156, 103) 82%,
+                    rgb(60, 96, 91) 50%,
+                    rgb(60, 96, 91) 100%
+                  );
+                  height: 200px;
+                  width: 100%;
+                  display: block;
+                  position: absolute;
+                  top: 0;
+                  left: 0;
+                  z-index: 0;
+                "
+              ></span>
+              <span
+                style="
+                  background-color: rgb(83, 66, 53);
+                  background-image: linear-gradient(
+                    to bottom,
+                    rgb(83, 66, 53) 0%,
+                    rgb(83, 66, 53) 33%,
+                    rgb(202, 125, 30) 32%,
+                    rgb(202, 125, 30) 65%,
+                    rgb(181, 156, 103) 50%,
+                    rgb(181, 156, 103) 100%
+                  );
+                  width: 100%;
+                  display: block;
+                  position: absolute;
+                  top: 200px;
+                  left: 0;
+                  z-index: 0;
+                  bottom: 200px;
+                "
+              ></span>
+              <div
+              style="
+                  display: flex;
+                  flex-direction: column;
+                  position: relative;
+                  background-color: #ffffff;
+                  z-index: 9;
+                  padding: 40px 30px 0px 30px;
+                  min-height: calc(100vh - 180px);
+                "
+              >
+              <div style="font-size: 26px; font-weight: 600; color: #F59A28; padding: 0px 20px 0;"><%= companyDetail?.companyName %> Relationship Balance Analysis</div>
+                <!-- relationship_balance_chart -->
+                <div style="display: flex; justify-content: center; align-items: center; margin: 0 auto; gap: 20px; width: 100%; height:350px;">
+                  <div id="relationship_balance_chart" style="width: 100%; height: 100%;  display: flex; justify-content: center; align-items: center;"></div>
+                </div>
+
+                <div style=" color: #000000; position: relative; ">
+                  <div
+                    id="relationship-balance-text"
+                    style="font-size: 17px; color:  #000000;"
+                  ></div>
+                
+                </div>
+              </div>
+              <span
+                style="
+                  background-image: linear-gradient(
+                    to right,
+                    rgb(60, 96, 91) 0%,
+                    rgb(60, 96, 91) 26%,
+                    rgb(83, 66, 53) 24%,
+                    rgb(83, 66, 53) 45%,
+                    rgb(202, 125, 30) 30%,
+                    rgb(202, 125, 30) 63%,
+                    rgb(181, 156, 103) 25%,
+                    rgb(181, 156, 103) 82%,
+                    rgb(91, 116, 159) 50%,
+                    rgb(91, 116, 159) 100%
+                  );
+                  height: 200px;
+                  width: 100%;
+                  display: block;
+                  position: absolute;
+                  bottom: 0;
+                  left: 0;
+                  z-index: 0;
+                "
+              ></span>
+            </div>
+
+              <!-- copyright -->
+              <div
+                style="
+                  background-color: #ffffff;
+                  display: flex;
+                  justify-content: space-between;
+                  grid-gap: 20px;
+                  position: absolute;
+                  bottom: 15px;
+                  z-index: 10;
+                  width: calc(100% - 80px)
+                "
+              >
+                <p style=" color: #000000; font-weight: 400; margin: 0; font-size: 12px; font-style: italic; padding-left: 00px;">
+                  Copyright ©2016,&nbsp;<%= companyDetail?.companyName %>. All rights reserved.
+                </p>
+                <span style=" color: #000000; font-weight: 500; font-size: 12px; font-weight: 400; font-style: italic;  padding-right: 60px;"> Page <%= pageNo++ %></span>
+              </div>
+        </div>
+
+     <!-- /* ---------------------------------------------------------------------
+                    Growth Area Value Data
+    --------------------------------------------------------------------- */ -->
+     <div
+    style="
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        background-color: white;
+        padding: 40px 40px 70px 40px;
+        min-height: calc(100vh - 110px);
+        position: relative;
+      "
+    >
+      <div style="display:block; padding: 35px; position: relative;">
+          <span style="background-color: rgb(83,66,53); background-image: linear-gradient(to right,  rgb(91,116,159) 0%, rgb(91,116,159) 26%, rgb(83,66,53) 24%, rgb(83,66,53) 45%,  rgb(202,125,30) 30%, 
+          rgb(202,125,30) 63%,rgb(181,156,103) 25%, rgb(181,156,103) 82%, rgb(60,96,91) 50%,  rgb(60,96,91) 100% ); height: 200px; width: 100%; display: block; position: absolute; top: 0; left: 0; z-index: 0;"></span>
+          <span style="background-color: rgb(83,66,53); background-image: linear-gradient(to bottom, rgb(83,66,53) 0%, rgb(83,66,53) 33%,  rgb(202,125,30) 32%, 
+          rgb(202,125,30) 65%,rgb(181,156,103) 50%, rgb(181,156,103) 100% );  width: 100%; display: block; position: absolute; top: 200px; left: 0; z-index: 0; bottom: 200px"></span>
+          <div
+         style="
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background-color: white;
+            z-index: 9;
+            padding: 40px 60px 0px 60px;
+            min-height: calc(100vh - 180px);
+          "
+        >    <!-- Top 5 low area Areas -->
+            <% if (highLowData?.highScorers.length > 0) { %>
+                 <div class="growth-wrapper" style="min-height: 430px; background-color: white">
+                  <h2 style=" text-align: center; color: #000000; font-size: 26px; margin: 0; margin-top: 20px; margin-bottom: 20px; font-weight: 600; ">Top Strength <%= highLowData?.highScorers?.length > 1 ? "Areas": "Area" %> </h2>
+                  <p style=" font-size: 17px; margin: 0; color: #000000; font-weight: 400;">Congratulations! Your scores indicate that the following aspects of your life are going very well:</p>
+                  <div class="growth-areas">
+                      <% for (let i = 0; i < highLowData?.highScorers?.length; i++) { %>
+                        <div class="growth-item">
+                          <div class="growth-percent" style="color: #008000"><%= highLowData?.highScorers[i]?.latestScore %>%</div>
+                          <div class="growth-label"><%= highLowData?.highScorers[i]?.name %></div>
+                        </div>
+                      <% } %>
+                  </div>
+
+                </div>
+              <% } %>
+                <!-- Top 5 low area Areas -->
+            <% if (highLowData?.lowScorers.length > 0) { %>
+                 <div class="growth-wrapper" style="min-height: 350px; background-color: white">
+                  <h2 style=" text-align: center; color: #000000; font-size: 26px; margin: 0; margin-top: 20px; margin-bottom: 20px; font-weight: 600; ">Top Growth  <%= highLowData?.lowScorers?.length > 1 ? "Areas":"Area" %></h2>
+                  <p style=" font-size: 17px; margin: 0; color: #000000; font-weight: 400;"> Eureka! We have identified the following growth areas to target if you wish to improve
+your overall health:</p>
+                  <div class="growth-areas" style="padding-top: 20px;">
+                      <% for (let i = 0; i < highLowData?.lowScorers?.length; i++) { %>
+                        <div class="growth-item">
+                          <div class="growth-percent"><%= highLowData?.lowScorers[i]?.latestScore %>%</h2></div>
+                          <div class="growth-label"><%= highLowData?.lowScorers[i]?.name %></div>
+                        </div>
+                      <% } %>
+                  </div>
+
+                </div>
+              <% } %>
+                
+                <p style=" font-size: 18px; line-height: 24px;  color: #000000; font-weight: 500; padding-top: 50px;">The following pages provide an analysis of your scores in each of the 28 dimensions of <%= companyDetail?.companyName %>
+                   wellness, with customized feedback to empower you to improve your holistic health.</p>
+          </div>
+            <span style="background-image: linear-gradient(to right,  rgb(60,96,91) 0%, rgb(60,96,91) 26%, rgb(83,66,53) 24%, rgb(83,66,53) 45%,  rgb(202,125,30) 30%, 
+            rgb(202,125,30) 63%,rgb(181,156,103) 25%, rgb(181,156,103) 82%, rgb(91,116,159) 50%,  rgb(91,116,159) 100% ); height: 200px; width: 100%; display: block; position: absolute; bottom: 0; left: 0; z-index: 0;"></span>
+        </div>
+
+        <!-- copyright -->
+        <div
+          style="
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            grid-gap: 20px;
+            position: absolute;
+            bottom: 15px;
+            z-index: 10;
+            width: calc(100% - 80px)
+          "
+        >
+          <p style=" color: #000000; font-weight: 400; margin: 0; font-size: 12px; font-style: italic; padding-left: 20px;">
+             Copyright ©2016,&nbsp;<%= companyDetail?.companyName %>. All rights reserved.
+          </p>
+          <span style=" color: #000000; font-weight: 500; font-size: 12px; font-weight: 400; font-style: italic;  padding-right: 60px;"> Page <%= pageNo++ %></span>
+        </div>
+    </div>
+
+    <!-- /* ---------------------------------------------------------------------
+                            Category Data
+    --------------------------------------------------------------------- */ -->
+
+    <% 
+    let dimensionNumber = 0;
+    for(let i = 0; i < data.length; i++) { %>
+    <div
+    style="
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        background-color: white;
+        padding: 60px 0 70px 0;
+        min-height: calc(100vh - 130px);
+        position: relative;
+      "
+    >
+      <div
+        style="
+          background-color: <%= data[i]?.colorCode %>;
+          padding: 0 40px 0 90px;
+          position: relative;
+        "
+        >
+        <span
+          style="
+            white-space: nowrap;
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            left: 60px;
+            top: 70px;
+            align-items: center;
+            justify-content: center;
+          "
+        >
+          <span
+            style="
+              position: absolute;
+              transform: rotate(-90deg);
+              color: #ffffff;
+              font-size: 16px;
+              font-weight: 600;
+              letter-spacing: 0.5px;
+              "
+          >
+            <%= data[i]?.category?.en %></span>
+        </span>
+        <div
+          style="
+            background-color: white;
+            padding: 20px 40px;
+            min-height: calc(100vh - 130px);
+          "
+        >
+          <% const numberWords = ["One", "Two", "Three", "Four", "Five", "Six",
+          "Seven", "Eight", "Nine", "Ten"];%>
+
+          <h3 style="color: <%= data[i]?.colorCode %>; margin: 0; font-size:24px; letter-spacing:0.5px; font-weight:700;">
+            Section <%= numberWords[i] %>: <%= data[i]?.category?.en == "Overview" ? "Overview of Your Holistic Wellness" : data[i]?.category?.en %>
+          </h3>
+          <div style=" margin: 40px auto; height: 370px; min-height: 370px; max-width: 570px;">
+            <img
+              style=" width: 100%; height: 100%; max-width: 100%; object-fit: contain;"
+              src="<%= mediaUrl %><%= data[i]?.imageUrl %>"
+              alt="Category Image"
+            />
+          </div>
+          <p style="font-size: 17px; line-height: 23.5px; font-weight: 400;">
+            <%= data[i]?.description?.en %>
+          </p>
+          <h6
+            style="
+              font-size: 18px;
+              margin: 0;
+              letter-spacing: 0.5px;
+              font-weight: 600;
+            
+            "
+          >
+            HWH Dimensions covered in this section:
+          </h6>
+          <% const dimensions = data[i]?.dimensions || []; %>
+    
+              <% if (dimensions.length <= 6) { %>
+                <ul style="list-style: none; font-weight: 400; padding: 0; font-size: 17px; line-height: 24px;">
+                  <% for (let j = 0; j < dimensions.length; j++) { %>
+                    <% data[i]?.category?.en !="Overview" ? dimensionNumber ++ : null %>
+                    <li>
+                      <span>
+                      <%= data[i]?.category?.en == "Overview"
+                          ? `Snapshot ${j + 1}:`
+                          : `Dimension ${dimensionNumber}:`
+                      %>
+                    </span> &nbsp; &nbsp;
+                      <%= dimensions[j]?.name?.en %>
+                    </li>
+                  <% } %>
+                </ul>
+              <% } else { %>
+                <% 
+                  const half = Math.ceil(dimensions.length / 2); 
+                  const firstHalf = dimensions.slice(0, half); 
+                  const secondHalf = dimensions.slice(half); 
+                %>
+                <div style="display: flex; justify-content: space-between;">
+                  <ul style="list-style: none; padding: 0; font-size: 16px; line-height: 28px;">
+                    <% for (let j = 0; j < firstHalf.length; j++) { %>
+                     <% data[i]?.category?.en !="Overview" ? dimensionNumber ++ : null %>
+                      <li>
+                        <span style="max-width: 200px;">
+                          <%= data[i]?.category?.en == "Overview"
+                              ? `Snapshot ${j + 1}:`
+                              : `Dimension ${dimensionNumber}:`
+                          %>
+                      </span> &nbsp; &nbsp;
+                        <%= firstHalf[j]?.name?.en %>
+                      </li>
+                    <% } %>
+                  </ul>
+                  <ul style="list-style: none;  padding: 0; font-size: 16px; line-height: 28px; border-left: 1px solid #f1f1f1; padding-left: 20px;">
+                    <% for (let j = 0; j < secondHalf.length; j++) { %>
+                      <% data[i]?.category?.en !="Overview" ? dimensionNumber ++ : null %>
+                      <li>
+                         <span  style="max-width: 200px;">
+                      <%= data[i]?.category?.en == "Overview"
+                          ? `Snapshot ${j + 1}:`
+                          : `Dimension ${dimensionNumber}:`
+                      %>
+                    </span> &nbsp; &nbsp;
+                        <%= secondHalf[j]?.name?.en %>
+                      </li>
+                    <% } %>
+                  </ul>
+                </div>
+              <% } %>
+          <h6
+            style="
+              font-size: 18px;
+              margin: 0 !important;
+              letter-spacing: 0.5px;
+              font-weight: 600;
+            "
+          >
+            You will learn:
+          </h6>
+          <ul style="list-style: decimal; font-weight: 400; padding: 0px 15px 0; font-size: 17px; line-height: 18px;">
+            <% for (let k = 0; k < data[i]?.learning?.length ; k++) { %>
+            <li style="padding-bottom: 5px;"> &nbsp; <%= data[i]?.learning[k]?.learn?.en %></li>
+            <% } %>
+          </ul>
+        </div>
+        <span
+          style="
+            white-space: nowrap;
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            right: 10px;
+            top: 70px;
+            align-items: center;
+            justify-content: center;
+          "
+        >
+          <span
+          style="
+          position: absolute;
+          transform: rotate(-90deg);
+          color: #ffffff;
+          font-size: 16px;
+          font-weight: 600;
+          letter-spacing: 0.5px;
+          "
+            ><%= data[i]?.category?.en %></span
+          >
+        </span>
+      </div>
+      <!-- copyright -->
+        <div
+          style="
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            grid-gap: 20px;
+            position: absolute;
+            bottom: 15px;
+            z-index: 10;
+            width: calc(100% - 80px)
+          "
+        >
+          <p style=" color: #000000; font-weight: 400; margin: 0; font-size: 12px; font-style: italic; padding-left: 60px;">
+             Copyright ©2016,&nbsp;<%= companyDetail?.companyName %>. All rights reserved.
+          </p>
+          <span style=" color: #000000; font-weight: 500; font-size: 12px; font-weight: 400; font-style: italic;  padding-right: 60px;"> Page <%= pageNo++ %></span>
+        </div>
+    </div>
+
+    <!-- /* ---------------------------------------------------------------------
+                  Dimension Data
+      --------------------------------------------------------------------- */ -->
+    <% for(let d = 0; d < data[i]?.dimensions?.length; d++) { %>
+     <div
+        style="
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            background-color: white;
+            padding: 50px 0 70px 0;
+            min-height: calc(100vh - 120px);
+            position: relative;
+          "
+        >
+      <div
+        style="
+          background-color: <%= data[i]?.colorCode %>;
+          padding: 0 40px 0 90px;
+          position: relative;
+        "
+      >
+        <span
+          style="
+            white-space: nowrap;
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            left: 60px;
+            top: 70px;
+            align-items: center;
+            justify-content: center;
+          "
+        >
+          <span
+            style="
+              position: absolute;
+              transform: rotate(-90deg);
+              color: #ffffff;
+              font-size: 16px;
+              font-weight: 600;
+              letter-spacing: 0.5px;
+              "
+            >
+            <%= data[i]?.category?.en %>
+            </span>
+        </span>
+
+        <div
+          style="
+            background-color: white;
+            padding: 20px 40px;
+            position: relative;
+            min-height: 90vh;
+          "
+        >
+          <div
+            style="
+              padding: 20px 0;
+              position: absolute;
+              top: 0px;
+              right: 30px;
+            "
+          >
+            <div style="display: flex; align-items: center; gap: 5px">
+              <span
+                style="
+                  color: #d1cece;
+                  font-weight: 600;
+                  transform: rotate(-90deg);
+                  font-size: 16px;
+                  position: absolute;
+                  top: 28px;
+                  left: -35px;
+                "
+                >KEY</span
+              >
+              <div
+                style="background-color: #327d1b; width: 20px; height: 20px"
+              ></div>
+              <h4 style="margin: 0; font-size: 15px">
+                75% or Greater = HWH Strengths
+              </h4>
+            </div>
+            <div style="display: flex; align-items: center; gap: 5px">
+             
+              <div
+                style="background-color: #f2cb15; width: 20px; height: 20px"
+              ></div>
+              <h4 style="margin: 0; font-size: 15px; ">
+                Less than 75% = HWH Growth Areas
+              </h4>
+            </div>
+          </div>
+            <h3 style="color: <%= data[i]?.colorCode %>; margin: 0;  margin-top: 70px; margin-bottom: 21px; font-size:25px;
+            letter-spacing:0.5px; font-weight:700;">
+              <%= data[i]?.dimensions[d]?.name?.en %>
+          </h3>
+          <p style="line-height: 23.5px; font-size: 17px;">
+            <%= data[i]?.dimensions[d]?.measures?.en %>
+          </p>
+          <div style="display: flex;
+          flex-direction: column;
+          align-items: center;">
+              <h6
+            style="
+              font-size: 52px;
+              line-height: 56px;
+              margin: 0;
+              letter-spacing: 0.5px;
+              font-weight: 500;
+              text-align: center;
+            "
+            id="aveagePercentage_<%= i %>_<%= d%>"
+
+          >
+          </h6>
+          <div style=" font-weight: 500; font-size: 14px !important; padding-bottom: 10px;" ><%= data[i]?.dimensions[d]?.name?.en %></div>
+          </div>
+          
+          <% if (data[i]?.dimensions[d]?.report?.[0]?.score < 75) { %>
+            <p style=" font-size: 17px; line-height: 20px;">
+              <span>Growth Area: </span>
+              <%= data[i]?.dimensions[d]?.growthArea?.en?.replace('${%}', `${data[i]?.dimensions[d]?.report?.[0]?.score || 0}%`) %>
+            </p>
+            <p style=" font-size: 17px; line-height: 21px; ">
+              <%= data[i]?.dimensions[d]?.below?.en %>
+            </p>
+            <% } else { %>
+              <p style="font-size: 17px; line-height: 21px; ">
+                  <%= data[i]?.dimensions[d]?.strengthArea?.en?.replace('${%}', `${data[i]?.dimensions[d]?.report?.[0]?.score || 0}%`) %>
+              </p>
+              <p style="  font-size: 17px; line-height: 21px;">
+              <%= data[i]?.dimensions[d]?.above?.en %>
+            </p>
+             <% } %>
+          <h6
+            style="
+              font-size: 18px;
+              padding: 10px 0 0;
+              margin: 0 !important;
+              letter-spacing: 0.5px;
+              font-weight: 600;
+              
+            "
+          >
+            Your Most Recent Scores
+          </h6>
+
+          <!-- Bar Graph Container-->
+          <div
+            id="barchart_div_<%= i %>_<%= d %>"
+            style="min-height: 270px;"
+          ></div>
+
+          <!-- Single Bar Chart_ -->
+          <h6
+            style="
+              font-size: 18px;
+              padding: 5px 0 0;
+              margin: 0 !important;
+              letter-spacing: 0.5px;
+              font-weight: 600;
+              color: #000000;
+            "
+          >
+            How Your Scores Compare
+          </h6>
+          <div
+          style="height: 120px;;"
+            id="single_bar_chart_<%= i %>_<%= d %>"
+          >
+        </div>
+        </div>
+        <span
+          style="
+            white-space: nowrap;
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            right: 10px;
+            top: 70px;
+            align-items: center;
+            justify-content: center;
+          "
+        >
+          <span
+          style="
+          position: absolute;
+          transform: rotate(-90deg);
+          color: #ffffff;
+          font-size: 16px;
+          font-weight: 600;
+          letter-spacing: 0.5px;
+          "
+            ><%= data[i]?.category?.en %></span
+          >
+        </span>
+      </div>
+       <!-- copyright -->
+        <div
+          style="
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            grid-gap: 20px;
+            position: absolute;
+            bottom: 15px;
+            z-index: 10;
+            width: calc(100% - 80px)
+          "
+        >
+          <p style=" color: #000000; font-weight: 400; margin: 0; font-size: 12px; font-style: italic; padding-left: 60px;">
+             Copyright ©2016,&nbsp;<%= companyDetail?.companyName %>. All rights reserved.
+          </p>
+          <span style=" color: #000000; font-weight: 500; font-size: 12px; font-weight: 400; font-style: italic;  padding-right: 60px;"> Page <%= pageNo++ %></span>
+        </div>
+    </div>
+    <% } %> <% } %>
+    <!-- /* ---------------------------------------------------------------------
+                              Resource Data
+      --------------------------------------------------------------------- */ -->
+
+      <!-- Mental Health Resources -->
+    <div
+     style="
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        background-color: #ffffff;
+        width: 960px;
+        min-height: 100vh;
+        margin: 0 auto;
+        box-sizing: border-box;
+        position: relative;
+      "
+    >
+      <div
+        style="
+          margin-top: 70px;
+          background-color: #687c84;
+          padding: 0 40px 0 90px;
+          position: relative;
+        "
+      >
+        <span
+          style="
+            white-space: nowrap;
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            left: 60px;
+            top: 45px;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 0.5px;
+
+          "
+        >
+          <span
+            style="
+              position: absolute;
+              transform: rotate(-90deg);
+              color: #ffffff;
+              font-size: 16px;
+              font-weight: 600;
+            "
+            >Resources</span
+          >
+        </span>
+
+        <div
+          style="
+            background-color: #ffffff;
+            padding: 20px 45px;
+            position: relative;
+            min-height: 90vh;
+          "
+        >
+          <div style="display: flex; align-items: center; gap: 25px; padding-top: 40px;">
+            <div style="width: 35px; height: 40px;">
+              <img
+              style="width: 100%;"
+              src="<%= mediaUrl %><%= companyDetail?.pdfConfig?.companyLogo %>"
+              alt="hwh_Logo"
+            />
+            </div>
+            
+            <h3 style="color: #5c739d; margin: 0; font-size: 26px; font-weight: 600;">
+              Mental Health Resources
+            </h3>
+          </div>
+
+          <div style=" text-align: center; width: 350px;  margin: 50px auto 30px; ">
+            <img
+              style="width: 100%; "
+              src="<%= mediaUrl %><%= companyDetail?.pdfConfig?.mentalHealthResources %>"
+              alt="mental_health_resources"
+            />
+          </div>
+
+          <!-- Dynamic paragraphs -->
+           <div style="padding: 10px 40px 20px 20px;">
+          <p id="resource-text-1" style="font-size: 18px; line-height: 30px; color:  #000000;"></p>
+          <p id="resource-text-2" style="font-size: 18px; line-height: 30px; color:  #000000;"></p>
+         </div>
+        </div>
+
+        <span
+          style="
+            white-space: nowrap;
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            right: 10px;
+            top: 45px;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 0.5px;
+          "
+        >
+          <span
+            style="
+              position: absolute;
+              transform: rotate(-90deg);
+              color: #ffffff;
+              font-size: 16px;
+              font-weight: 600;
+            "
+            >Resources</span
+          >
+        </span>
+      </div>
+      <!-- copyright -->
+        <div
+          style="
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            grid-gap: 20px;
+            position: absolute;
+            bottom: 15px;
+            z-index: 10;
+            width: calc(100% - 80px)
+          "
+        >
+          <p style=" color: #000000; font-weight: 400; margin: 0; font-size: 12px; font-style: italic; padding-left: 60px;">
+             Copyright ©2016,&nbsp;<%= companyDetail?.companyName %>. All rights reserved.
+          </p>
+          <span style=" color: #000000; font-weight: 500; font-size: 12px; font-weight: 400; font-style: italic;  padding-right: 60px;"> Page <%= pageNo++ %></span>
+        </div>
+      
+    </div>
+
+    <!--Suicidal or Homicidal Thoughts-->
+    <div
+      style="
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        background-color: #ffffff;
+        width: 960px;
+        min-height: 100vh;
+        margin: 0 auto;
+        box-sizing: border-box;
+        position: relative;
+      "
+    >
+      <div
+        style="
+          margin-top: 70px;
+          background-color: #687c84;
+          padding: 0 40px 0 90px;
+          position: relative;
+        "
+      >
+        <span
+          style="
+            white-space: nowrap;
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            left: 60px;
+            top: 45px;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 0.5px;
+
+          "
+        >
+          <span
+            style="
+              position: absolute;
+              transform: rotate(-90deg);
+              color: #ffffff;
+              font-size: 16px;
+              font-weight: 600;
+            "
+            >Resources</span
+          >
+        </span>
+
+        <div
+          style="
+            background-color: #ffffff;
+            padding: 20px 45px;
+            position: relative;
+            min-height: 90vh;
+          "
+        >
+          <div style="display: flex; align-items: center; gap: 25px; padding-top: 40px;">
+            <div style="width: 35px; height: 40px;">
+              <img
+              style="width: 100%;"
+              src="<%= mediaUrl %><%= companyDetail?.pdfConfig?.companyLogo %>"
+              alt="Company logo"
+            />
+            </div>
+            <h3 style="color: #5c739d; margin: 0; font-size: 26px; font-weight: 600;">
+              Suicidal or Homicidal Thoughts
+            </h3>
+          </div>
+
+          <div style="display: block; text-align: center;  margin: 30px auto 30px;">
+            <img
+              style="width: 100%; max-width: 480px; "
+              src="<%= mediaUrl %><%= companyDetail?.pdfConfig?.suicidal %>"
+              alt="Suicidal"
+            />
+          </div>
+
+          <!-- Dynamic paragraphs -->
+           <div style="padding: 10px 40px 20px 20px;">
+            <p id="suicidal-text-1" style="font-size: 18px; line-height: 30px; color:  #000000;"></p>
+            <p id="suicidal-text-2" style="font-size: 18px; line-height: 30px; color:  #000000;"></p>
+            <p style="padding-top: 10px;font-size: 18px; line-height: 30px;"><a
+              href="https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+              target="_blank"
+              style="
+                color: #020c9b;
+                text-decoration: underline;
+              "
+            >Click here</a> for a list of international crisis hotlines and resources.</p>
+
+           </div>
+          </div>
+         <span
+          style="
+            white-space: nowrap;
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            right: 10px;
+            top: 45px;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 0.5px;
+          "
+        >
+          <span
+            style="
+              position: absolute;
+              transform: rotate(-90deg);
+              color: #ffffff;
+              font-size: 16px;
+              font-weight: 600;
+            "
+            >Resources </span>
+        </span>
+        </div>
+
+      <!-- copyright -->
+        <div
+          style="
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            grid-gap: 20px;
+            position: absolute;
+            bottom: 15px;
+            z-index: 10;
+            width: calc(100% - 80px)
+          "
+        >
+          <p style=" color: #000000; font-weight: 400; margin: 0; font-size: 12px; font-style: italic; padding-left: 60px;">
+             Copyright ©2016,&nbsp;<%= companyDetail?.companyName %>. All rights reserved.
+          </p>
+          <span style=" color: #000000; font-weight: 500; font-size: 12px; font-weight: 400; font-style: italic;  padding-right: 60px;"> Page <%= pageNo++ %></span>
+        </div>
+     
+    </div>
+
+    <!-- Depression -->
+    <div
+      style="
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        background-color: #ffffff;
+        width: 960px;
+        min-height: 100vh;
+        margin: 0 auto;
+        box-sizing: border-box;
+        position: relative;
+      "
+    >
+      <div
+        style="
+          margin-top: 70px;
+          background-color: #687c84;
+          padding: 0 40px 0 90px;
+          position: relative;
+        "
+      >
+        <span
+          style="
+            white-space: nowrap;
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            left: 60px;
+            top: 45px;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 0.5px;
+          "
+        >
+          <span
+            style="
+               position: absolute;
+              transform: rotate(-90deg);
+              color: #ffffff;
+              font-size: 16px;
+              font-weight: 600;
+            "
+            >Resources</span
+          >
+        </span>
+
+        <div
+          style="
+            background-color: #ffffff;
+            padding: 20px 40px;
+            position: relative;
+            min-height: 90vh;
+          "
+        >
+         <div style="display: flex; align-items: center; gap: 25px; padding-top: 40px;">
+            <div style="width: 35px; height: 40px;">
+              <img
+              style="width: 100%;"
+              src="<%= mediaUrl %><%= companyDetail?.pdfConfig?.companyLogo %>"
+              alt="company logo"
+            />
+            </div>
+            <h3 style="color: #5c739d; margin: 0; font-size: 26px; font-weight: 600;">Depression</h3>
+          </div>
+
+          <!-- Dynamic paragraphs -->
+            <div style="display: flex; align-items: center; gap: 3px; margin: 50px 20px 0px;">
+            (from 
+            <a
+            href="http://www.webmd.com/depression/guide/detecting-depression"
+            target="_blank"
+            style="
+              font-size: 18px;
+              color: #0a3edb;
+              text-decoration: underline;
+              display: block;
+              margin-top: 0px;              
+            "
+          >http://www.webmd.com/depression/guide/detecting-depression</a>) 
+           </div>
+           <div style="padding: 10px 40px 20px 20px;">
+              <p id="depression-text-1" style="font-size: 18px; line-height: 30px; color:  #000000;"></p>      
+              <p id="depression-text-2" style="font-size: 18px; line-height: 30px; color:  #000000;"></p>
+              <p id="depression-text-3" style="font-size: 18px; line-height: 30px; color:  #000000;"></p>
+              <p id="depression-text-4" style="font-size: 18px; line-height: 30px; color:  #000000;"></p>
+           </div>
+        </div>
+
+         <span
+          style="
+            white-space: nowrap;
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            right: 10px;
+            top: 45px;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 0.5px;
+          "
+        >
+          <span
+            style="
+              position: absolute;
+              transform: rotate(-90deg);
+              color: #ffffff;
+              font-size: 16px;
+              font-weight: 600;
+            "
+            >Resources</span
+          >
+        </span>
+      </div>
+<!-- copyright -->
+        <div
+          style="
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            grid-gap: 20px;
+            position: absolute;
+            bottom: 15px;
+            z-index: 10;
+            width: calc(100% - 80px)
+          "
+        >
+          <p style=" color: #000000; font-weight: 400; margin: 0; font-size: 12px; font-style: italic; padding-left: 60px;">
+             Copyright ©2016,&nbsp;<%= companyDetail?.companyName %>. All rights reserved.
+          </p>
+          <span style=" color: #000000; font-weight: 500; font-size: 12px; font-weight: 400; font-style: italic;  padding-right: 60px;"> Page <%= pageNo++ %></span>
+        </div>
+    </div>
+
+    <!-- Panic Attacks -->
+    <div
+     style="
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        background-color: #ffffff;
+        width: 960px;
+        min-height: 100vh;
+        margin: 0 auto;
+        box-sizing: border-box;
+        position: relative;
+      "
+    >
+      <div
+        style="
+          margin-top: 70px;
+          background-color: #687c84;
+          padding: 0 40px 0 90px;
+          position: relative;
+        "
+      >
+        <span
+          style="
+            white-space: nowrap;
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            left: 60px;
+            top: 45px;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 0.5px;
+          "
+        >
+          <span
+            style="
+               position: absolute;
+              transform: rotate(-90deg);
+              color: #ffffff;
+              font-size: 16px;
+              font-weight: 600;
+            "
+            >Resources</span
+          >
+        </span>
+
+        <div
+          style="
+            background-color: #ffffff;
+            padding: 20px 40px;
+            position: relative;
+            min-height: 90vh;
+          "
+        >
+          <div style="display: flex; align-items: center; gap: 25px; padding-top: 40px;">
+            <div style="width: 35px; height: 40px;">
+              <img
+              style="width: 100%;"
+              src="<%= mediaUrl %><%= companyDetail?.pdfConfig?.companyLogo %>"
+              alt="Company logo"
+            />
+            </div>
+            <h3 style="color: #5c739d; margin: 0; font-size: 26px; font-weight: 600;">Panic Attacks</h3>
+          </div>
+
+
+          <!-- Dynamic paragraphs -->
+           <div style="display: flex; align-items: center; gap: 3px; margin: 50px 20px 0px;">
+            (from 
+            <a
+            href="http://www.webmd.com/anxiety-panic/guide/"
+            target="_blank"
+            style="
+              font-size: 18px;
+              color: #0a3edb;
+              text-decoration: underline;
+              display: block;
+              margin-top: 0px;
+            "
+          >http://www.webmd.com/anxiety-panic/guide/</a>)
+           </div>
+           <div style="padding: 10px 40px 20px 20px;">
+          <p id="panic-text-1" style="font-size: 18px; line-height: 30px; color:  #000000;"></p>
+          <p id="panic-text-2" style="font-size: 18px; line-height: 30px; color:  #000000;"></p>
+          <p id="panic-text-3" style="font-size: 18px; line-height: 30px; color:  #000000;"></p>
+           </div>
+         
+        </div>
+
+        <span
+          style="
+            white-space: nowrap;
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            right: 10px;
+            top: 45px;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 0.5px;
+          "
+        >
+          <span
+            style="
+              position: absolute;
+              transform: rotate(-90deg);
+              color: #ffffff;
+              font-size: 16px;
+              font-weight: 600;
+            "
+            >Resources</span
+          >
+        </span>
+      </div>
+
+      <!-- copyright -->
+        <div
+          style="
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            grid-gap: 20px;
+            position: absolute;
+            bottom: 15px;
+            z-index: 10;
+            width: calc(100% - 80px)
+          "
+        >
+          <p style=" color: #000000; font-weight: 400; margin: 0; font-size: 12px; font-style: italic; padding-left: 60px;">
+             Copyright ©2016,&nbsp;<%= companyDetail?.companyName %>. All rights reserved.
+          </p>
+          <span style=" color: #000000; font-weight: 500; font-size: 12px; font-weight: 400; font-style: italic;  padding-right: 60px;"> Page <%= pageNo++ %></span>
+        </div>
+    </div>
+
+    <!-- Violence and Abuse -->
+    <div
+      style="
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        background-color: #ffffff;
+        width: 960px;
+        min-height: 100vh;
+        margin: 0 auto;
+        box-sizing: border-box;
+        position: relative;
+      "
+    >
+      <div
+        style="
+           margin-top: 50px;
+          background-color: #687c84;
+          padding: 0 40px 0 90px;
+          position: relative;
+        "
+      >
+        <span
+          style="
+            white-space: nowrap;
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            left: 60px;
+            top: 45px;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 0.5px;
+          "
+        >
+          <span
+            style="
+               position: absolute;
+              transform: rotate(-90deg);
+              color: #ffffff;
+              font-size: 16px;
+              font-weight: 600;
+            "
+            >Resources</span
+          >
+        </span>
+
+        <div
+          style="
+            background-color: #ffffff;
+            padding: 20px 40px;
+            position: relative;
+            min-height: 90vh;
+          "
+        >
+         <div style="display: flex; align-items: center; gap: 25px; padding-top: 30px;">
+            <div style="width: 35px; height: 40px;">
+              <img
+              style="width: 100%;"
+              src="<%= mediaUrl %><%= companyDetail?.pdfConfig?.companyLogo %>"
+              alt="compnay logo"
+            />
+            </div>
+            <h3 style="color: #5c739d; margin: 0; font-size: 26px; font-weight: 600;">Violence and Abuse</h3>
+          </div>
+
+          <div style="display: block; text-align: center; margin: 30px auto 30px;">
+            <img
+               style="width: 100%; max-width: 480px; "
+              src="<%= mediaUrl %><%= companyDetail?.pdfConfig?.violenceAndAbuse %>"
+              alt="violence"
+            />
+          </div>
+
+          <!-- Dynamic paragraphs -->
+            <div style="padding: 0px 40px 20px 20px;">
+              <p id="violence-text-1" style="font-size: 18px; line-height: 30px; color:  #000000;"></p>
+              <p id="violence-text-2" style="font-size: 18px; line-height: 27px; color:  #000000;font-weight: bold;"></p>
+              <p id="violence-text-3" style="font-size: 18px; line-height: 30px; color:  #000000;"></p>
+              <p id="violence-text-4" style="font-size: 18px; line-height: 16px; color:  #000000;"></p>
+              <p id="violence-text-5" style="font-size: 18px; line-height: 16px; color:  #000000;"></p>
+              <p id="violence-text-6" style="font-size: 18px; line-height: 16px; color:  #000000;"></p>
+              <p id="violence-text-7" style="font-size: 18px; line-height: 16px; color:  #000000;"></p>
+              <p id="violence-text-8" style="font-size: 18px; line-height: 16px; color:  #000000;"></p>
+              <p id="violence-text-9" style="font-size: 18px; line-height: 16px; color:  #000000;"></p>
+              <p id="violence-text-10" style="font-size: 18px; line-height: 16px; color:  #000000;"></p>
+              <p id="violence-text-11" style="font-size: 18px; line-height: 16px; color:  #000000;"></p>
+              <p id="violence-text-12" style="font-size: 18px; line-height: 16px; color:  #000000;"></p> 
+            </div>
+        </div>
+
+        <span
+          style="
+            white-space: nowrap;
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            right: 10px;
+            top: 45px;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 0.5px;
+          "
+        >
+          <span
+            style="
+              position: absolute;
+              transform: rotate(-90deg);
+              color: #ffffff;
+              font-size: 16px;
+              font-weight: 600;
+            "
+            >Resources </span>
+        </span>
+        </div>
+
+      <!-- copyright -->
+        <div
+          style="
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            grid-gap: 20px;
+            position: absolute;
+            bottom: 5px;
+            z-index: 10;
+            width: calc(100% - 80px)
+          "
+        >
+          <p style=" color: #000000; font-weight: 400; margin: 0; font-size: 12px; font-style: italic; padding-left: 60px;">
+             Copyright ©2016,&nbsp;<%= companyDetail?.companyName %>. All rights reserved.
+          </p>
+          <span style=" color: #000000; font-weight: 500; font-size: 12px; font-weight: 400; font-style: italic;  padding-right: 60px;"> Page <%= pageNo++ %></span>
+        </div>
+    </div>
+
+    <!-- Trauma and PTSD -->
+    <div
+      style="
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        background-color: #ffffff;
+        width: 960px;
+        min-height: 100vh;
+        margin: 0 auto;
+        box-sizing: border-box;
+        position: relative;
+      "
+    >
+      <div
+        style="
+           margin-top: 70px;
+          background-color: #687c84;
+          padding: 0 40px 0 90px;
+          position: relative;
+        "
+      >
+        <span
+          style="
+            white-space: nowrap;
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            left: 60px;
+            top: 45px;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 0.5px;
+          "
+        >
+          <span
+            style="
+               position: absolute;
+              transform: rotate(-90deg);
+              color: #ffffff;
+              font-size: 16px;
+              font-weight: 600;
+            "
+            >Resources</span
+          >
+        </span>
+
+        <div
+          style="
+            background-color: #ffffff;
+            padding: 20px 40px;
+            position: relative;
+            min-height: 90vh;
+          "
+        >
+         <div style="display: flex; align-items: center; gap: 25px; padding-top: 40px;">
+            <div style="width: 35px; height: 40px;">
+              <img
+              style="width: 100%;"
+              src="<%= mediaUrl %><%= companyDetail?.pdfConfig?.companyLogo %>"
+              alt="company logo"
+            />
+            </div>
+            <h3 style="color: #5c739d; margin: 0; font-size: 26px; font-weight: 600;">Trauma and PTSD</h3>
+          </div>
+          
+
+          <div style="display: block; text-align: center; height: 420px;  margin: 0px 30px 0px;">
+            <img
+              style="max-width: 100%;"
+              src="<%= mediaUrl %><%= companyDetail?.pdfConfig?.ptsd %>"
+              alt="ptsd"
+            />
+          </div>
+
+          <!-- Dynamic content -->
+            <div style="padding: 0px 40px 20px 20px;">
+          <p id="ptsd-text-1" style="font-size: 18px; line-height: 30px; color:  #000000;"></p>
+          <p id="ptsd-text-2" style="font-size: 18px; line-height: 30px; color:  #000000;"></p>
+          <a
+          href="https://youtu.be/ByalBx85iC8"
+          target="_blank"
+          style="
+            font-size: 18px;
+            color: #020c9b;
+            text-decoration: underline;
+            display: inline;
+            margin-top: 0px;
+          "
+          >https://youtu.be/ByalBx85iC8</a
+        >
+        </div>
+        </div>
+
+        <!-- Vertical Label Right -->
+        <span
+          style="
+            white-space: nowrap;
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            right: 10px;
+            top: 45px;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 0.5px;
+          "
+        >
+          <span
+            style="
+              position: absolute;
+              transform: rotate(-90deg);
+              color: #ffffff;
+              font-size: 16px;
+              font-weight: 600;
+            "
+            >Resources </span>
+        </span>
+        </div>
+
+      <!-- copyright -->
+        <div
+          style="
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            grid-gap: 20px;
+            position: absolute;
+            bottom: 15px;
+            z-index: 10;
+            width: calc(100% - 80px)
+          "
+        >
+          <p style=" color: #000000; font-weight: 400; margin: 0; font-size: 12px; font-style: italic; padding-left: 60px;">
+             Copyright ©2016,&nbsp;<%= companyDetail?.companyName %>. All rights reserved.
+          </p>
+          <span style=" color: #000000; font-weight: 500; font-size: 12px; font-weight: 400; font-style: italic;  padding-right: 60px;"> Page <%= pageNo++ %></span>
+        </div>
+    </div>
+
+    <!-- Mental Health Hotline Numbers and Referral Resources -->
+    <div
+      style="
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        background-color: #ffffff;
+        width: 960px;
+        min-height: 100vh;
+        margin: 0 auto;
+        box-sizing: border-box;
+        position: relative;
+      "
+    >
+      <div
+        style="
+           margin-top: 70px;
+          background-color: #687c84;
+          padding: 0 40px 0 90px;
+          position: relative;
+        "
+      >
+        <span
+          style="
+            white-space: nowrap;
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            left: 60px;
+            top: 45px;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 0.5px;
+          "
+        >
+          <span
+            style="
+               position: absolute;
+              transform: rotate(-90deg);
+              color: #ffffff;
+              font-size: 16px;
+              font-weight: 600;
+            "
+            >Resources</span
+          >
+        </span>
+
+        <div
+          style="
+            background-color: #ffffff;
+            padding: 20px 40px;
+            position: relative;
+            min-height: 90vh;
+          "
+        >
+         <div style="display: flex; align-items: center; gap: 25px; padding-top: 40px;">
+            <div style="width: 35px; height: 40px;">
+              <img
+              style="width: 100%;"
+                src="<%= mediaUrl %><%= companyDetail?.pdfConfig?.companyLogo %>"
+                alt="compnay logo"
+              />
+            </div>
+            <h3 style="color: #5c739d; margin: 0; font-size: 26px; font-weight: 600;">
+              Mental Health Hotline Numbers and Referral Resources
+            </h3>
+          </div>
+
+          <div style="display: block; width: 450px; height: 330px; margin: 30px auto;">
+            <img
+              style=" width:100%; height: 100%; object-fit: cover;"
+              src="<%= mediaUrl %><%= companyDetail?.pdfConfig?.mentalHealthHotline %>"
+              alt="Wmental health hotline"
+            />
+          </div>
+
+          <!-- Dynamic paragraphs -->
+           <div style="padding: 0px 40px 20px 20px;">
+          <p
+            id="mental-health-text-1"
+            style="font-size: 18px; line-height: 30px; color:  #000000;"
+          ></p>
+          <p
+            id="mental-health-text-2"
+            style="font-size: 18px; line-height: 30px; color:  #000000;"
+          ></p>
+          <p
+            id="mental-health-text-3"
+            style="font-size: 18px; line-height: 30px; color:  #000000;"
+          ></p>
+            <a
+              id="mental-health-text-4"
+              href="#"
+              target="_blank"
+              style="
+                font-size: 18px; line-height: 30px;
+                color: #020c9b;
+                text-decoration: underline;
+                display: block;
+                margin-top: 10px;
+              "
+            ></a>
+            <a
+              id="mental-health-text-5"
+              href="#"
+              target="_blank"
+              style="
+                font-size: 18px; line-height: 30px;
+                color: #020c9b;
+                text-decoration: underline;
+                display: block;
+                margin-top: 5px;
+              "
+            ></a>
+            <p style="padding-top: 10px;font-size: 18px; line-height: 30px;"><a
+              href="https://en.wikipedia.org/wiki/List_of_suicide_crisis_lines"
+              target="_blank"
+              style="
+                color: #020c9b;
+                text-decoration: underline;
+              "
+            >Click here</a> for a list of international crisis hotlines and resources.</p>
+
+          </div>
+        </div>
+
+        <!-- Right vertical label -->
+        <span
+          style="
+            white-space: nowrap;
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            right: 10px;
+            top: 45px;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 0.5px;
+          "
+        >
+          <span
+            style="
+              position: absolute;
+              transform: rotate(-90deg);
+              color: #ffffff;
+              font-size: 16px;
+              font-weight: 600;
+            "
+            >Resources </span>
+        </span>
+        </div>
+
+      <!-- copyright -->
+        <div
+          style="
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            grid-gap: 20px;
+            position: absolute;
+            bottom: 15px;
+            z-index: 10;
+            width: calc(100% - 80px)
+          "
+        >
+          <p style=" color: #000000; font-weight: 400; margin: 0; font-size: 12px; font-style: italic; padding-left: 60px;">
+             Copyright ©2016,&nbsp;<%= companyDetail?.companyName %>. All rights reserved.
+          </p>
+          <span style=" color: #000000; font-weight: 500; font-size: 12px; font-weight: 400; font-style: italic;  padding-right: 60px;"> Page <%= pageNo++ %></span>
+        </div>
+    </div>
+    <!-- /* ---------------------------------------------------------------------
+                          Thank You Page
+    --------------------------------------------------------------------- */ -->
+    <div
+      style="
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        background-color: white;
+        padding: 40px 40px 70px 40px;
+        min-height: calc(100vh - 110px);
+        position: relative;
+      "
+    >
+      <div style="display: block; padding: 35px; position: relative">
+        <span
+          style="
+            background-color: rgb(83, 66, 53);
+            background-image: linear-gradient(
+              to right,
+              rgb(91, 116, 159) 0%,
+              rgb(91, 116, 159) 26%,
+              rgb(83, 66, 53) 24%,
+              rgb(83, 66, 53) 45%,
+              rgb(202, 125, 30) 30%,
+              rgb(202, 125, 30) 63%,
+              rgb(181, 156, 103) 25%,
+              rgb(181, 156, 103) 82%,
+              rgb(60, 96, 91) 50%,
+              rgb(60, 96, 91) 100%
+            );
+            height: 200px;
+            width: 100%;
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 0;
+          "
+        ></span>
+        <span
+          style="
+            background-color: rgb(83, 66, 53);
+            background-image: linear-gradient(
+              to bottom,
+              rgb(83, 66, 53) 0%,
+              rgb(83, 66, 53) 33%,
+              rgb(202, 125, 30) 32%,
+              rgb(202, 125, 30) 65%,
+              rgb(181, 156, 103) 50%,
+              rgb(181, 156, 103) 100%
+            );
+            width: 100%;
+            display: block;
+            position: absolute;
+            top: 200px;
+            left: 0;
+            z-index: 0;
+            bottom: 200px;
+          "
+        ></span>
+        <div
+          style="
+            display: flex;
+            flex-direction: column;
+            background: #ffffff;
+            position: relative;
+            z-index: 9;
+            padding: 40px;
+            min-height: calc(100vh - 180px);
+            justify-content: center; 
+          "
+        >
+        <div style=" color: #000000; font-weight: 500; position: relative;display: flex; flex-direction: column; justify-content: center; align-items: center;">            
+          <p
+              style="
+                font-size: 18px;
+                line-height: 24px;
+                 color: #000000; 
+                 font-weight: 500;
+                text-align: center;
+              "
+            >
+              Thank you for your commitment to Happy Whole Humanizing your life and relationships!
+            </p>
+            <p
+              style="
+              font-size: 18px;
+              line-height: 30px;
+              color: #000;
+              text-align: center;
+              font-weight: 500
+              "
+            >
+              We recommend that you take the assessment on a regular basis to measure your progress and tune in to areas that need attention.
+            </p>
+
+            <p style="display: flex; justify-content: center">
+              <img
+                src="<%= mediaUrl %><%= companyDetail?.pdfConfig?.companyLogo %>"
+                style="
+                  width: 100%;
+                  max-width: 230px;
+                  display: flex;
+                  justify-content: center;
+                "
+                alt="company logo"
+              />
+            </p>
+            <h2
+              style="
+                 color: #000000; 
+                 font-weight: 500;
+                font-size: 25px;
+                line-height: 26px;
+                font-weight: 700;
+                text-align: center;
+              "
+            >
+              Happy Whole Human Institute of Holistic Wellness.
+            </h2>
+            <p
+            style="
+            font-size: 18px;
+            line-height: 32px;
+             color: #000000; font-weight: 500;
+            text-align: center;
+            "
+            >
+            <% if (Array.isArray(companyAddress) && companyAddress.length > 0) { %>
+              <% companyAddress.forEach((addr, idx) => { %>
+                <%= addr.region %>: <%= addr.street_address %> <%= addr.city %>, <%= addr.state %> <%= addr.zip_code %> <%= addr.country %>
+                <br/>
+              <% }) %>
+            <% } %>
+            <% if (companyDetail?.primaryContact?.primaryMobileNumber && companyDetail?.primaryContact?.primaryMobileNumber!="") { %>
+              Telephone: <%= companyDetail?.primaryContact?.primaryMobileNumber %> <br />
+            <% } %>
+            <% if (companyDetail?.primaryContact?.primaryEmail && companyDetail?.primaryContact?.primaryEmail!="") { %>
+              Email: <%= companyDetail?.primaryContact?.primaryEmail %><br />
+            <% } %>
+            </p>
+          </div>
+        </div>
+        <span
+          style="
+            background-image: linear-gradient(
+              to right,
+              rgb(60, 96, 91) 0%,
+              rgb(60, 96, 91) 26%,
+              rgb(83, 66, 53) 24%,
+              rgb(83, 66, 53) 45%,
+              rgb(202, 125, 30) 30%,
+              rgb(202, 125, 30) 63%,
+              rgb(181, 156, 103) 25%,
+              rgb(181, 156, 103) 82%,
+              rgb(91, 116, 159) 50%,
+              rgb(91, 116, 159) 100%
+            );
+            height: 200px;
+            width: 100%;
+            display: block;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            z-index: 0;
+          "
+        ></span>
+      </div>
+        <!-- copyright -->
+        <div
+          style="
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            grid-gap: 20px;
+            position: absolute;
+            bottom: 30px;
+            z-index: 10;
+            width: calc(100% - 80px)
+          "
+        >
+          <p style=" color: #000000; font-weight: 400; margin: 0; font-size: 12px; font-style: italic; ">
+             Copyright ©2016,&nbsp;<%= companyDetail?.companyName %>. All rights reserved.
+          </p>
+          <span style=" color: #000000; font-weight: 500; font-size: 12px; font-weight: 400; font-style: italic;  padding-right: 60px;"> Page <%= pageNo++ %></span>
+        </div>
+    </div>
+
+    <script>
+        const catData = <%- JSON.stringify(data) %>;
+      const relationshipBarGraphData= <%- JSON.stringify(relationshipBarGraphData) %>;
+      let allRelationshipSuccess = false;
+       // 1) Load Google Charts with the required packages.
+       google.charts.load("current", {
+           packages: ["corechart"]
+       });
+
+
+       // 2) Use one onLoad callback that calls all our functions.
+       google.charts.setOnLoadCallback(main);
+
+       // 3) main() calls all chart-drawing functions.
+       function main() {
+           // Draw overall comparison and detailed breakdown charts.
+           drawAllCharts();
+           // Draw gauge and horizontal bar charts for each KPI row.
+           // drawKpiRows();
+           // Draw all donut charts.
+           drawAllDonutCharts();
+       }
+
+       /* ---------------------------------------------------------------------
+          A) Horizontal Bar Chart Comparison & Single barchart (Google Charts)
+       --------------------------------------------------------------------- */
+       function drawAllCharts() {
+           drawHorizontalBarChart();
+           drawComparisonChart();
+           drawRelationshipChart()
+       }
+
+       // HORIZONTAL BAR CHART
+      function drawHorizontalBarChart() {
+        
+       for (let i = 0; i < catData.length; i++) {
+           for (let d = 0; d < catData[i]?.dimensions.length; d++) {
+               const reports = catData[i]?.dimensions[d]?.report;
+
+               // Step 1: Sort by createdAt ascending to assign T1, T2, etc.
+               const sortedReports = [...reports]?.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+
+               // Step 2: Build chartRows with chronological labels
+               const tempRows = [];
+
+                   for (let r = 0; r < sortedReports.length; r++) {
+                       const report = sortedReports[r];
+
+                       // Set innerHTML only for the latest report (last in the array)
+                       if (r === sortedReports.length - 1) {
+                          let userScore = `${report.score}%`
+                          if (report.score < 75) {
+                            userScore = `<span style="color: #f2cb15">${report.score}%<span>`;
+                          } else {
+                            userScore = `<span style="color: #008000">${report.score}%<span>`;
+                          }
+                           document.getElementById(`aveagePercentage_${i}_${d}`).innerHTML = userScore;
+                       }
+
+                       const date = new Date(report.createdAt);
+                       const formattedDate = date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+
+                       const label = `${formattedDate} T${report?.attemptNumber || r + 1}`; // T1 is the oldest
+                       const score = report.score;
+                       const color = r % 2 === 0 ? '#f8b463': '#788caf';
+                       const annotation = `${score}%`;
+
+                       tempRows.push([label, score, color, annotation]);
+                   }
+
+
+               // Step 3: Reverse rows for display (latest at top)
+               const chartRows = [
+                   ['Score Type', 'Percentage', { role: 'style' }, { role: 'annotation' }],
+                   ...tempRows.reverse()
+               ];
+
+                    let  barSize = {
+                        groupWidth: '50%',
+                      }
+                    if(tempRows.length==1){
+                    barSize.groupWidth ="32%"
+                    }else if(tempRows.length==2){
+
+                      barSize.groupWidth ="60%"
+                    }
+                    else if(tempRows.length==3){
+                      barSize.groupWidth ="75%"
+                    }
+                      else if(tempRows.length==4){
+                      barSize.groupWidth ="95%"
+                    } 
+                 const options = {
+                    chartArea: {
+                        // width: '100%',
+                        left:200,
+                        right: 50
+                    },
+                    baselineColor: '#eee',  // Also ensure baseline is grey
+                    legend: {
+                        position: 'none'
+                    },
+                  hAxis: {
+                      minValue: 0,
+                      maxValue: 100,
+                      format: "#'%'",
+                      gridlines: {
+                          color: '#eee'      // Light grey
+                        },
+                  },
+                  bar: barSize,
+                  colors: ["#5A7E99", "#DD2E2EFF"],
+                  annotations: {
+                      alwaysOutside: true,
+                      textStyle: {
+                        fontSize: 14,
+                        color:"#000",
+                        bold: true
+                      }
+                  }
+              };
+
+               const chartData = google.visualization.arrayToDataTable(chartRows);
+               const chart = new google.visualization.BarChart(
+                   document.getElementById(`barchart_div_${i}_${d}`)
+               );
+               chart.draw(chartData, options);
+           }
+       }
+       }
+       // SINGLE BAR CHART
+     function drawComparisonChart() {
+            var options = {
+                  //  title: "How Your Scores Compare",
+                   chartArea: {
+                    left:200,
+                    right: 50,
+                   },
+                   hAxis: {
+                    minValue: 0,
+                    maxValue: 100,
+                    format: "#'%'",
+                     gridlines: {
+                      color: '#eee'      // Light grey
+                    },
+                   },
+                   legend: {
+                     position: "none"
+                   },
+                  baselineColor: '#eee',
+                   annotations: {
+                   alwaysOutside: true,
+                   textStyle: {
+                       fontSize: 14,
+                       bold: true
+                   },
+               
+                    
+                   },
+                   vAxis: {
+                       textStyle: {
+                           fontSize: 12,
+                           color: '#000'
+                       },
+                      
+                   },
+               };
+         for (let i = 0; i < catData.length; i++) {
+                   for (let d = 0; d < catData[i]?.dimensions.length; d++) {
+                   const dim = catData[i]?.dimensions[d];
+                   const avgScore = dim.averageScore;
+                   const userCount = dim.userCount;
+
+                   // Skip if no valid data
+                   if (avgScore === null || userCount === null || userCount === 0) continue;
+
+                   const chartData = google.visualization.arrayToDataTable([
+                       ['Score Type', 'Percentage', { role: 'style' }, { role: 'annotation' }],
+                       [`Average respondent score (N=${userCount})`, avgScore, '#985d17', `${avgScore}%`]
+                   ]);
+
+                   const chart = new google.visualization.BarChart(
+                       document.getElementById(`single_bar_chart_${i}_${d}`)
+                   );
+                   chart.draw(chartData, options);
+                   }
+              }
+       }
+       /* ---------------------------------------------------------------------
+          B) Column Chart (Google Charts)
+       --------------------------------------------------------------------- */
+       function drawRelationshipChart() {
+          const chartRows = relationshipBarGraphData.map(item => {
+            const label = item.dimensionName?.en || 'N/A';
+            const score = Number(item.averageScore) || 0;
+            const color = score >= 75 ? 'color: #008000' : 'color: #FFD700'; // green if >=75, yellow otherwise
+            return [label, score, color, `${score}%`];
+          });
+
+          const chartData = google.visualization.arrayToDataTable([
+            ['Dimension', 'Percentage', { role: 'style' }, { role: 'annotation' }],
+            ...chartRows
+          ]);
+        if (relationshipBarGraphData.every(item => Number(item.averageScore) >= 75)) {
+          allRelationshipSuccess = true;
+        }
+       const options = {
+        chartArea: {
+            left: 60,
+            top: 30,
+            width: '100%',
+            height: '75%'
+        },
+        backgroundColor: 'white',
+        width: 680,
+        vAxis: {
+            minValue: 0,
+            maxValue: 100,
+            format: "#'%'",
+            gridlines: { color: '#d1d1d1', count: 5 ,    interval: 25},
+            ticks: [0, 25, 50, 75, 100],
+            textStyle: { fontSize: 12, color: '#000' }
+        },
+        hAxis: {
+            textStyle: { fontSize: 12, color: '#000' }
+        },
+        legend: { position: 'none' },
+        bar: { groupWidth: '55%' },
+        annotations: {
+            alwaysOutside: true,
+            textStyle: {
+                fontSize: 12,
+                bold: false,
+                color: '#000'
+            }
+        }
+    };
+      
+  const chart = new google.visualization.ColumnChart(
+              document.getElementById('relationship_balance_chart')
+          );
+          chart.draw(chartData, options);  
+  
+  }
+  /* ---------------------------------------------------------------------
+       C) Donut Charts (28 Charts) for additional KPIs or dimensions
+       --------------------------------------------------------------------- */
+      function drawAllDonutCharts() {
+       for (let i = 0; i < catData.length; i++) {
+           for (let d = 0; d < catData[i]?.dimensions.length; d++) {
+               const dim = catData[i]?.dimensions[d];
+               const legendName = catData[i]?.dimensions[d]?.name?.en
+
+               // Check if report exists and has at least one entry
+               if (!dim.report || dim.report.length === 0) continue;
+
+               const rawScore = dim.report?.[0]?.score;
+               if (rawScore == null) continue;
+
+               const score = Math.round(rawScore);
+               const remaining = 100 - score;
+               const chartId = `donutchart_${i}_${d}`; // HTML element ID
+
+               drawDonutChart(chartId, score, remaining, legendName);
+               // Update center text dynamically
+             
+
+               }
+           }
+       }
+
+
+       // Draw a Donut chart with dynamic color for "Completed"
+        function drawDonutChart(elementId, completed, remaining, legendName) {
+    // Determine color based on completed percentage
+    const completedColor = completed > 75 ?
+         '#18801d' // Green
+        : '#f2cb15'; // Light Yellow
+
+    // Prepare chart data
+    const chartData = google.visualization.arrayToDataTable([
+        ['Status', 'Percentage'],
+        ['Completed', completed],
+        ['Remaining', remaining]
+    ]);
+
+    // Chart options
+    const options = {
+        pieHole: 0.6,
+        pieSliceBorderColor: '#d3d3d3',
+        colors: [completedColor, '#e9e9e9'], // completed, light gray
+        legend:'none',
+        pieSliceText: 'none',
+        chartArea: {
+              width: '100%',
+              height: '100%'
+          },
+        slices: {
+                   0: {
+                       offset: 0
+                   },
+                   1: {
+                       offset: 0
+                   }
+               },
+        pieStartAngle: 270 
+    };
+
+    // Target container and it's positioned relative
+    const container = document.getElementById(elementId);
+    if (!container) {
+        console.warn(`Container with ID "${elementId}" not found.`);
+        return;
+    }
+
+    const chart = new google.visualization.PieChart(container);
+
+    // Draw the chart
+    chart.draw(chartData, options);
+     const centerId = elementId.replace("donutchart", "centertext");
+              const centerText = document.getElementById(centerId);
+              if (centerText) {
+    centerText.innerHTML = completed + '<span style="font-size: 12px !important; font-weight: 900 !important;">%</span>';
+}
+    
+  }
+       
+   
+       /* ---------------------------------------------------------------------
+                       Static Data
+       --------------------------------------------------------------------- */
+       const staticData = {
+           intro: {
+               en: [
+                   "A really good trip changes you. It wakes you up…inspires and challenges you. Out of familiar routines you find yourself seeing and doing things differently. You are simply more present, aware, and alert. A true adventure involves an intention, willingness, expert guidance, and a great deal of trust in your own instincts.",
+                   "That's why I have designed a private virtual healing space for you to embark on a profound lifechanging personal journey and I'm so honored you're here. I've spent the last decades focused on personal growth and interpersonal relationship dynamics. I've done the research, learned the tools, and distilled the most powerful aspects into <%= companyDetail?.companyName %>. I really want this to help as many people as possible, so I’ve kept it within reach and done my best to create a delightful experience!",
+                   "My goal is to provide a relaxing, safe, private place for you to conquer your fears, get out of your own way and learn to live a truly wonderful life. What does it mean to be a Happy Whole Human? It's different for everyone, but just imagine feeling increasingly radiant, happy, and fulfilled.",
+                   "Thank you for your interest in <%= companyDetail?.companyName %>",
+                   "I can't wait to see what you think. Enjoy and let us know how things are going!",
+               ],
+               es: [
+                   "Un viaje realmente bueno te cambia. Te despierta... te inspira y te desafía. Al salir de las rutinas familiares, te encuentras viendo y haciendo las cosas de manera diferente. Estás simplemente más presente, consciente y alerta. Una verdadera aventura implica intención, disposición, guía experta y una gran dosis de confianza en tus propios instintos.",
+                   "Por eso he diseñado un espacio virtual privado de sanación para que emprendas un profundo viaje personal transformador, y me siento muy honrada de que estés aquí. He pasado las últimas décadas enfocándome en el crecimiento personal y en la dinámica de las relaciones interpersonales. He hecho la investigación, aprendido las herramientas y destilado los aspectos más poderosos en <%= companyDetail?.companyName %>. Realmente quiero que esto ayude a tantas personas como sea posible, así que lo he mantenido accesible y he hecho mi mejor esfuerzo para crear una experiencia encantadora.",
+                   "Mi objetivo es ofrecer un lugar relajante, seguro y privado para que superes tus miedos, salgas de tu propio camino y aprendas a vivir una vida verdaderamente maravillosa. ¿Qué significa ser un Happy Whole Human? Es diferente para cada persona, pero solo imagina sentirte cada vez más radiante, feliz y pleno.",
+                   "Gracias por tu interés en <%= companyDetail?.companyName %>. Estoy emocionada de saber qué piensas. ¡Disfrútalo y cuéntanos cómo va todo!"
+               ]
+           },
+           relationshipAnalysis: {
+               en: `<div>
+                  <p style='font-weight: 600; margin: 0;'> Eureka! We uncovered an aspect of your life that you may want to examine and improve. </p>
+                  <p style='line-height:19px;'>Your results indicate that your relationship with yourself and others is currently out of balance. </p>
+                  <p style='line-height:19px;'>Like 78% of the American population, this report indicates that your relationship dynamics are often characterized by approval, guilt, shame, and blame more than by genuine and consistent regard for the well-being of yourself and others. Unfortunately, most of us don't learn how to take good care of ourselves and others, even in kindergarten! Imbalances in self- and other-focus cause many physical, mental, and relationship problems that are currently negatively impacting you, your relationships, your work, and society.</p>
+                  <p style='line-height:19px;'>So how do you rebalance? It is much easier than you might think!</p>
+                  <p style='line-height:19px;'>Bring yourself into the present moment, get curious and snap out of it. Connect to what you and
+                  others may need right now. In any given circumstance, ask yourself and other people what will
+                  work best moving forward.</p>
+                  <p style='line-height:19px;'>Why is this so important? Whereas confidence and caring are essential for ongoing health and
+                  happiness, focusing on others to the point where you neglect yourself, or focusing so much on
+                  yourself that you begin to neglect others puts you and the important people in your life at risk for
+                  physical and mental health problems.
+                  </p>
+                  <p style='line-height:19px;'>If you would like to learn more and improve your holistic health by adjusting your self- and other- balance, you may wish to work through this HAPPY WHOLE HUMAN® Handbook, enroll and
+                  take the HAPPY WHOLE HUMAN® eCourses, and / or speak to a HAPPY WHOLE HUMAN®
+                  certified coach. HAPPY WHOLE HUMAN® Members have access to all online offerings and are
+                  prompted to retake the assessment every three months as a way to check in and stay on top of
+                  their well-being.</p>
+               </div>`
+               
+               ,
+                en_success:`<div>
+                  <p style='font-weight: 600; margin: 0;'>Congratulations! You are currently in balance!</p>
+                  <p style='line-height:19px;'>Your current balance of self and other focus is extremely beneficial to you, your relationships, your work, and society. You are focusing on finding win/win, results-oriented, productive ways forward that work for you and the important people in your life.</p>
+                  <p style='line-height:19px;'>Since research indicates that most people are imbalanced in their self and other focus, you can expect that you are likely to be misunderstood at first. Keep it up though! You can never suffer enough to help others more effectively.</p>
+                  <p style='line-height:19px;'>The Overcoming Self-Absorption exercise provides some strategies for navigating dynamics with people who may get upset with you if you are attending to your needs and having boundaries. Taking excellent care of yourself and supporting others in achieving their optimal potential is key to long-term personal and relationship health.</p>
+               </div>`
+               
+               ,
+               es: [
+                   "¡Eureka! Hemos descubierto un aspecto de tu vida que podrías querer examinar y mejorar. Tus resultados indican que tu relación contigo mismo y con los demás está actualmente desequilibrada. Al igual que el 78% de la población estadounidense, este informe indica que tus dinámicas relacionales suelen estar caracterizadas más por la necesidad de aprobación, la culpa, la vergüenza y el reproche, que por una consideración genuina y constante del bienestar propio y de los demás. Desafortunadamente, la mayoría de nosotros no aprendemos cómo cuidarnos bien a nosotros mismos y a los demás, ¡ni siquiera en el jardín de infancia! Los desequilibrios en el enfoque hacia uno mismo o hacia los demás causan muchos problemas físicos, mentales y relacionales que están afectándote negativamente a ti, a tus relaciones, a tu trabajo y a la sociedad en general.",
+                   "Entonces, ¿cómo reequilibrarte? ¡Es mucho más fácil de lo que crees! Tráete al momento presente, despierta tu curiosidad y sal del estado automático. Conéctate con lo que tú y los demás pueden necesitar en este momento. En cualquier circunstancia, pregúntate a ti mismo y a los demás qué es lo que funcionará mejor para avanzar.",
+                   "¿Por qué es esto tan importante? Mientras que la confianza y el cuidado son esenciales para una salud y felicidad sostenidas, enfocarte en los demás hasta el punto de descuidarte, o enfocarte tanto en ti mismo que empieces a descuidar a los demás, pone en riesgo tanto tu salud física y mental como la de las personas importantes en tu vida.",
+                   "Si deseas aprender más y mejorar tu salud holística ajustando el equilibrio entre tu enfoque hacia ti mismo y hacia los demás, puedes trabajar con el Manual <%= companyDetail?.companyName %>, inscribirte y tomar los cursos en línea de <%= companyDetail?.companyName %>, y/o hablar con un coach certificado de <%= companyDetail?.companyName %>. Los miembros de <%= companyDetail?.companyName %> tienen acceso a todas las ofertas en línea y reciben recordatorios para volver a hacer la evaluación cada tres meses como una forma de hacer seguimiento y mantenerse al tanto de su bienestar."
+               ]
+           },
+           resourse: {
+               en: [
+                   "<%= companyDetail?.companyName %> is designed to empower you with information, tools, and support. Our program aims to improve your life and relationships, but it is not the same as therapy. Some of the things that you discover along this journey may call for more support than we provide. Before we go any further, please read through these common reasons to seek out a licensed mental health professional and some related referral resources."
+               ],
+               es: [
+                   "<%= companyDetail?.companyName %> está diseñado para empoderarte con información, herramientas y apoyo. Nuestro programa tiene como objetivo mejorar tu vida y tus relaciones, pero no es lo mismo que la terapia. Algunas de las cosas que descubras a lo largo de este viaje pueden requerir más apoyo del que ofrecemos. Antes de continuar, por favor lee estas razones comunes para buscar la ayuda de un profesional de salud mental con licencia, así como algunos recursos de referencia relacionados."
+               ]
+           },
+           suicidalOrHomicidalThoughts: {
+               en: [
+                   "If you currently are having (or have had in the last three months) panic attacks, suicidal or homicidal thoughts, or if you may be a harm to yourself or others, you need help. Call 911 or the National Suicide and Crisis Hotline (800-784-2433) and seek the care of a primary physician immediately."
+               ],
+               es: [
+                   "Si actualmente tienes (o has tenido en los últimos tres meses) ataques de pánico, pensamientos suicidas o homicidas, o si puedes representar un peligro para ti mismo o para otros, necesitas ayuda. Llama al 911 o a la Línea Nacional de Prevención del Suicidio y Crisis (800-784-2433) y busca atención médica con un médico de atención primaria de inmediato."
+               ]
+           },
+           depressionInfo: {
+               en: [
+                   "When you have depression, it's more than feeling sad. Intense feelings of sadness and other symptoms, like losing interest in things you enjoy, may last for a while. Depression is a medical illness, not a sign of weakness. And it's treatable. Most of us feel sad, lonely, or depressed at times.",
+                   "Feeling depressed is a normal reaction to loss, life's struggles, or an injured self-esteem. But when these feelings become overwhelming, involve physical symptoms, and last for long periods of time, they can keep you from leading a normal, active life. That's when it's time to seek medical help. If left untreated, symptoms of clinical or major depression may worsen and last for months or sometimes even years. They can cause untold suffering and possibly lead to suicide.",
+                   "Recognizing the symptoms of depression is often the biggest hurdle to the diagnosis and treatment of clinical or major depression. Unfortunately, approximately half the people who experience symptoms never do get diagnosed or treated for their illness. Not getting treatment can be life threatening. More than one out of every 10 people battling depression commits suicide."
+               ],
+               es: [
+                   "Cuando tienes depresión, es más que sentirse triste. Sentimientos intensos de tristeza y otros síntomas, como perder el interés en cosas que solías disfrutar, pueden durar un tiempo. La depresión es una enfermedad médica, no una señal de debilidad. Y es tratable. La mayoría de nosotros nos sentimos tristes, solos o deprimidos en algún momento.",
+                   "Sentirse deprimido es una reacción normal ante una pérdida, las dificultades de la vida o una autoestima herida. Pero cuando estos sentimientos se vuelven abrumadores, incluyen síntomas físicos y duran por períodos prolongados, pueden impedirte llevar una vida normal y activa. Es entonces cuando debes buscar ayuda médica. Si no se trata, los síntomas de la depresión clínica o mayor pueden empeorar y durar meses o incluso años. Pueden causar un sufrimiento inmenso y, en algunos casos, llevar al suicidio.",
+                   "Reconocer los síntomas de la depresión suele ser el mayor obstáculo para el diagnóstico y tratamiento de la depresión clínica o mayor. Desafortunadamente, aproximadamente la mitad de las personas que experimentan síntomas nunca reciben un diagnóstico ni tratamiento. No recibir tratamiento puede poner en riesgo la vida. Más de una de cada diez personas que luchan contra la depresión comete suicidio."
+               ]
+           },
+           panicAttackInfo: {
+               en: [
+                  "Panic attacks are truly terrifying and can happen without warning or reason, causing sudden fear and extreme nervousness for 10 minutes or more. Physical symptoms intensify the attack: sweating, racing heart, rapid pulse, feeling faint, or as if one is choking, and, perhaps worst of all, the sense of \"going crazy.",
+                   "These attacks are a symptom of panic disorder, a type of anxiety disorder that affects some 2.4 million U.S. adults. The disorder most often begins during the late teens and early adulthood and strikes twice as many American women as men. No one knows what causes panic disorder, though researchers suspect a combination of biological and environmental factors, including family history (panic disorder seems to run in families), stressful life events, drug and alcohol abuse, and thinking patterns that exaggerate normal physical reactions.",
+                   "What happens, exactly? \"We all physically respond to stress,\" says Barbara Rothbaum, PhD, psychiatry professor and director, Trauma and Anxiety Recovery Program, at Atlanta's Emory University School of Medicine. \"You might feel anxious about work-related problems, taking a big exam, or making an important decision. But someone who suffers from panic disorder may react to those same moderate pressures with an exaggerated physical reaction—as if he or she were about to be attacked by a wild tiger or fall from a great height. It's full-on, adrenaline-pumping, fight-or-flight response.\""
+               ],
+               es: [
+                   "Los ataques de pánico son verdaderamente aterradores y pueden ocurrir sin previo aviso ni razón aparente, provocando un miedo repentino y una ansiedad extrema durante 10 minutos o más. Los síntomas físicos intensifican el ataque: sudoración, palpitaciones, pulso acelerado, sensación de desmayo o de estar ahogándose y, tal vez lo peor de todo, la sensación de \"volverse loco\".",
+                   "Estos ataques son un síntoma del trastorno de pánico, un tipo de trastorno de ansiedad que afecta a unos 2.4 millones de adultos en EE. UU. El trastorno suele comenzar en la adolescencia tardía o en la adultez temprana y afecta al doble de mujeres que de hombres. Nadie sabe con certeza qué causa el trastorno de pánico, aunque los investigadores sospechan que es una combinación de factores biológicos y ambientales, incluyendo antecedentes familiares (parece ser hereditario), eventos estresantes, abuso de drogas o alcohol y patrones de pensamiento que exageran reacciones físicas normales.",
+                   "¿Qué sucede exactamente? \"Todos respondemos físicamente al estrés\", dice Barbara Rothbaum, PhD, profesora de psiquiatría y directora del Programa de Recuperación de Trauma y Ansiedad en la Facultad de Medicina de la Universidad de Emory, en Atlanta. \"Puedes sentir ansiedad por problemas laborales, un examen importante o tomar una gran decisión. Pero alguien que sufre de trastorno de pánico puede reaccionar ante esas mismas presiones moderadas con una reacción física exagerada, como si estuviera a punto de ser atacado por un tigre salvaje o de caer desde una gran altura. Es una respuesta completa de lucha o huida con adrenalina a tope.\""
+               ]
+           },
+           violenceAndAbuseInfo: {
+               en: [
+                   "Violence and abuse are commonly characterized by either using size, strength, or presence to hurt or control someone else or allowing others to use their size, strength, or presence to hurt or control.",
+                   "Violence and Abuse Inventory",
+                   "If any of the statements below do not apply to you at this time, you may wish to do some research and get appropriate support in liberating yourself from abusive patterns and seek out a qualified mental health professional (see mental health resources). Ask yourself if the following statements are true or false and make a note of each that apply:",
+                   "• My life is free of physical violence",
+                   "• I do not use my size, strength, or presence to hurt or control anyone else" ,
+                   "• Others do not use their size, strength, or presence to hurt or control me",
+                   "• My life is free of verbal abuse",
+                   "• I do not use my words or the volume of my voice to hurt or control others",
+                   "• Important people in my life do not use their words or their voice to hurt or control me",
+                    "• My life is free of emotional abuse",
+                   "• I do not use any action or lack of action that is meant to control or demean others",
+                   "• Important people in my life do not use any action or lack of action to control or demean me"
+               ],
+               es: [
+                   "La violencia y el abuso suelen caracterizarse por el uso del tamaño, la fuerza o la presencia para dañar o controlar a otra persona, o por permitir que otros usen su tamaño, fuerza o presencia para dañar o controlar.",
+                   "Inventario de Violencia y Abuso",
+                   "Si alguna de las siguientes afirmaciones no se aplica a ti en este momento, podrías considerar investigar más al respecto y buscar el apoyo adecuado para liberarte de patrones abusivos. También se recomienda acudir a un profesional de salud mental calificado (ver recursos de salud mental). Pregúntate si las siguientes afirmaciones son verdaderas o falsas y haz una nota de las que se apliquen:",
+                   "• Mi vida está libre de violencia física", 
+                   "• No uso mi tamaño, fuerza o presencia para dañar o controlar a otra persona",
+                   "• Otras personas no usan su tamaño, fuerza o presencia para dañarme o controlarme",
+                   "• Mi vida está libre de abuso verbal",
+                   "• No uso mis palabras ni el volumen de mi voz para dañar o controlar a otros",
+                   "• Las personas importantes en mi vida no usan sus palabras ni su voz para dañarme o controlarme",
+                   "• Mi vida está libre de abuso emocional",
+                   "• No realizo ninguna acción o inacción con la intención de controlar o degradar a otros",
+                   "• Las personas importantes en mi vida no realizan ninguna acción o inacción con la intención de controlarme o degradarme"
+               ]
+           },
+           PTSDInfo: {
+               en: [
+                   "Post-Traumatic Stress Disorder (PTSD) can be extremely upsetting and confusing as stuck and stored fight-or-flight adrenaline responses can be triggered unexpectedly in violent and surprising ways.",
+                   "To resolve trauma, it is necessary to reestablish stability physiologically and psychologically. Although we are still learning about trauma and it is often misunderstood, researchers such as Dr. Peter Levine have established that trauma can be healed if we harness the innate ability of the nervous system to heal itself with holistic mind-body therapies such as Levine's Somatic Experiencing approach, Eye Movement Desensitization and Reprocessing Therapy (EMDR), Emotional Freedom Technique (EFT), Network Spinal Analysis (NSA), yoga, and hypnotherapy.Dr. Levine's video explains PTSD using a slinky metaphor:"
+               ],
+
+               es: [
+                   "El Trastorno de Estrés Postraumático (TEPT) puede ser extremadamente angustiante y confuso, ya que las respuestas de adrenalina de lucha o huida atrapadas y almacenadas pueden activarse de manera inesperada, violenta y sorprendente.Para resolver el trauma, es necesario restablecer la estabilidad tanto fisiológica como psicológicamente. Aunque todavía estamos aprendiendo sobre el trauma y a menudo se malinterpreta, investigadores como el Dr. Peter Levine han demostrado que el trauma puede sanarse si aprovechamos la capacidad innata del sistema nervioso para sanarse a sí mismo mediante terapias holísticas mente-cuerpo como el enfoque de Experiencia Somática de Levine, la Terapia de Desensibilización y Reprocesamiento por Movimiento Ocular (EMDR), la Técnica de Liberación Emocional (EFT), el Análisis Espinal en Red (NSA), el yoga y la hipnoterapia.",
+                   "El video del Dr. Levine explica el TEPT usando una metáfora del resorte:"
+               ]
+           },
+           mentalHealthResources: {
+               en: [
+                   "If our <%= companyDetail?.companyName %> programs or the HWH coaching process brings up something that calls for the attention of a licensed mental health professional, the following are resources that may prove helpful to you.",
+                   "<%= companyDetail?.companyName %> does not recommend or endorse any of them. It is up to you to determine if they offer something that you need and whether or not it is appropriate for your situation.",
+                   "If you feel the need to work with a licensed mental health professional in the US or Canada, you may want to use the Psychology Today 'Find a Therapist' Directory.",
+                   "https://therapists.psychologytoday.com/rms/",
+                   "https://psychcentral.com/lib/common-hotline-phone-numbers/"
+               ],
+               es: [
+                   "Si los programas de <%= companyDetail?.companyName %> o el proceso de coaching de HWH sacan a la luz algo que requiere la atención de un profesional de salud mental con licencia, los siguientes recursos pueden ser útiles para ti.",
+                   "<%= companyDetail?.companyName %> no recomienda ni respalda ninguno de ellos. Depende de ti determinar si ofrecen algo que necesitas y si es apropiado para tu situación.",
+                   "Si sientes la necesidad de trabajar con un profesional de salud mental con licencia en los EE. UU. o Canadá, puedes utilizar el directorio 'Find a Therapist' de Psychology Today.",
+                   "https://therapists.psychologytoday.com/rms/",
+                   "https://psychcentral.com/lib/common-hotline-phone-numbers/"
+               ]
+           }
+       };
+
+       const lang = 'en'; // or 'es'
+       document.addEventListener('DOMContentLoaded', () => {
+           // Intro section
+           const paragraphs = staticData.intro[lang];
+           paragraphs.forEach((text, index) => {
+               const el = document.getElementById(`intro-p${index + 1}`);
+               if (el) el.textContent = text;
+           });
+
+           // Resource section
+           const resourceText = staticData.resourse[lang];
+           resourceText.forEach((text, index) => {
+               const el = document.getElementById(`resource-text-${index + 1}`);
+               if (el) el.textContent = text;
+           });
+
+           // Suicidal or Homicidal Thoughts section
+           const suicidalText = staticData.suicidalOrHomicidalThoughts[lang];
+           suicidalText.forEach((text, index) => {
+               const el = document.getElementById(`suicidal-text-${index + 1}`);
+               if (el) el.textContent = text;
+           });
+
+           // Depression section
+           const depression = staticData.depressionInfo[lang];
+           depression.forEach((text, index) => {
+               const el = document.getElementById(`depression-text-${index + 1}`);
+               if (el) el.textContent = text;
+           });
+
+           // Panic Attack section
+           const panicAttack = staticData.panicAttackInfo[lang];
+           panicAttack.forEach((text, index) => {
+               const el = document.getElementById(`panic-text-${index + 1}`);
+               if (el) el.textContent = text;
+           });
+
+           // Violence and Abuse section
+           const violenceAbuse = staticData.violenceAndAbuseInfo[lang];
+           violenceAbuse.forEach((text, index) => {
+               const el = document.getElementById(`violence-text-${index + 1}`);
+               if (el) el.textContent = text;
+           });
+
+           // PTSD section
+           const ptsd = staticData.PTSDInfo[lang];
+           ptsd.forEach((text, index) => {
+               const el = document.getElementById(`ptsd-text-${index + 1}`);
+               if (el) el.textContent = text;
+           });
+
+           // Mental Health Resources section
+           const mentalResources = staticData.mentalHealthResources[lang];
+           mentalResources.forEach((text, index) => {
+               const el = document.getElementById(`mental-health-text-${index + 1}`);
+               if (el) {
+                   if (el.tagName.toLowerCase() === 'a') {
+                       el.href = text;
+                       el.textContent = text;
+                   } else {
+                       el.textContent = text;
+                   }
+               }
+           });
+           // Relationship Balance Analysis
+            const relBalanceEl = document.getElementById('relationship-balance-text');
+            if (relBalanceEl) {
+               if (relationshipBarGraphData.every(item => Number(item.averageScore) >= 75)) {
+                  allRelationshipSuccess = true;
+                }
+              relBalanceEl.innerHTML = allRelationshipSuccess==true ? staticData?.relationshipAnalysis.en_success : staticData?.relationshipAnalysis.en
+            }
+       });
+
+        function fitMultilineText(textEl, containerEl, minFontSize = 12, maxFontSize = 72) {
+          let fontSize = maxFontSize;
+          textEl.style.fontSize = fontSize + 'px';
+
+          const originalHeight = containerEl.clientHeight;
+
+          while (
+            (textEl.scrollHeight > originalHeight || textEl.scrollWidth > containerEl.clientWidth) &&
+            fontSize > minFontSize
+          ) {
+            fontSize--;
+            textEl.style.fontSize = fontSize + 'px';
+          }
+        }
+
+        const containerEl = document.getElementById('nameWrapper');
+        const textEl = document.getElementById('nameText');
+        fitMultilineText(textEl, containerEl);
+        
+    </script>
+  </body>
+</html>
+

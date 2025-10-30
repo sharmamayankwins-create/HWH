@@ -1,0 +1,1877 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>360 Feedback Assessment - HappyWholeHuman</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+          html, body, p, li, td, th, h1, h2, h3, h4, h5, h6, span, div, input, button { 
+            font-family: 'Poppins', sans-serif !important;
+        }
+        .section-one {
+            width: 100%;
+            height: 100%;
+            background-color: #f3f2dc;
+            position: relative;
+            min-height: 100vh;
+            page-break-after: always;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 25px;
+        }
+
+        .dot-row {
+            display: flex;
+            gap: 22px;
+            margin-bottom: 18px;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #2b5455;
+        }
+
+        .main-title {
+            font-size: 70px;
+            font-weight: 700;
+            color: #2b5455;
+            line-height: 0.9;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            font-size: 70px;
+            font-weight: 700;
+            color: #2b5455;
+            line-height: 0.9;
+            letter-spacing: 2px;
+        }
+
+        .divider {
+            width: 300px;
+            height: 4px;
+            background-color: #2b5455;
+            margin: 20px auto;
+        }
+
+
+        .field-placeholder {
+            padding: 5px 0;
+            border-radius: 3px;
+            display: inline-block;
+            min-width: 200px;
+            color: #2c5530;
+            font-weight: 600;
+            font-size: 26px !important;
+            padding-bottom: 12px;
+        }
+
+        p,
+        li,
+        td,
+        th {
+            font-size: 14px; 
+        }
+
+        .mid-header-p { 
+            font-size:16px;
+        }
+
+        /* Print styles for fixed footer on second page */
+
+        .page {
+            min-height: 100vh;
+            page-break-after: always;
+        }
+
+        /* Table header repeats on each page and gets top spacing */
+        .page table thead {
+            display: table-header-group;
+        }
+
+        /* Prevent table rows from breaking awkwardly */
+        .page table {
+            page-break-inside: auto;
+            break-inside: auto;
+            width: 100%;
+        }
+        .page table tr {
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+         /* Print styles */
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            /* Define page margins for tenth page only - using named page */
+            .tenth-page {
+                page: tenth-page-layout;
+            }
+            
+            
+            /* Subsequent pages of tenth page section - with top margin */
+            @page tenth-page-layout {
+                margin-top: 50px; /* Full margin for continuation pages */
+                margin-bottom: 50px;
+                
+                /* Running header on tenth page only */
+                @top-left {
+                    content: element(running-header);
+                }
+                
+                /* Running footer on tenth page only */
+                @bottom-center {
+                    content: element(running-footer);
+                }
+            }
+
+
+            /* Create running footer element */
+            .running-footer {
+                position: running(running-footer);
+                padding: 10px 20px;
+              
+                color: white;
+                text-align: center;
+                width: 100%;
+            }
+
+           
+
+            .running-footer-fallback {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                z-index: 1000;
+                padding: 10px 20px;
+                background: #5b749f;
+                color: white;
+                text-align: center;
+                height: 40px;
+            }
+
+            /* Adjust content margins for fixed headers/footers */
+            .tenth-page-with-fixed {
+             
+                margin-bottom: 40px !important;
+            }
+
+            .tenth-page > div:last-child {
+                /* display: none; Hide the original footer */
+            }
+        }
+        
+        /* CSS for running headers and footers ONLY on tenth page (Open Ended Questions) */
+        @media print {
+
+            /* Only apply special page margins to tenth page */
+            .tenth-page {
+                page-break-before: always;
+                position: relative;
+                /* Remove top padding since header is now running */
+                padding-top: 0 !important;
+            }
+
+            /* Remove yellow background only in tenth page section */
+            .tenth-page .section {
+                background-color: transparent !important;
+                padding-bottom: 40px !important;
+            }
+
+            /* Content should start with proper spacing from running header */
+            .tenth-page .ques_section {
+                padding-top: 20px !important;
+            }
+
+            /* Questions container spacing */
+            .ques_section_inner {
+                /* page-break-inside: avoid;
+                break-inside: avoid; */
+                margin-bottom: 25px !important;
+            }
+        }
+
+        .section-one {
+            margin-bottom: 0px!important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- First Page - Cover Page -->
+    <div class="section-one">
+        <div class="banner-layout" style="max-width: 80%;width: 100%;margin: 0 auto 0; padding-bottom: 0px;">
+            <!-- Header with logo -->
+            <div class="header"
+                style="display: flex; align-items: center; justify-content: space-between; padding: 20px 0 10px;">
+                <div class="logo">
+                    <img src="<%= mediaUrl %><%= companyDetail?.pdfConfig?.header360Degree %>" style="max-width: 520px; width: 100%;" alt="">
+                </div>
+                <!-- Decorative dots pattern -->
+                <div class="dots-pattern">
+                    <div class="dot-row">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                    <div class="dot-row">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                    <div class="dot-row">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                    <div class="dot-row">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                   
+                </div>
+            </div>
+            <!-- Main geometric pattern -->
+            <div class="geometric-pattern">
+                <img src="<%= mediaUrl %><%= companyDetail?.pdfConfig?.banner360Degree %>" alt=""
+                    style="max-width: 100%; width: 100%; height: 700px; object-fit: cover; border-radius: 4px;">
+            </div>
+            <!-- Main title -->
+            <div
+                style="display: flex; flex-direction: column; align-items: center; margin: 30px 0 20px 0px;">
+                <div class="main-title">360 FEEDBACK</div>
+                <div class="subtitle">ASSESSMENT</div>
+                <div class="divider"></div>
+            </div>
+            <!-- Dynamic fields -->
+            <div class="fields-section" style="display: flex; flex-direction: column; align-items: start; gap: 10px;">
+                <span class="field-placeholder"><%= sharedAssessmentDetail?.senderDetail?.firstName %> <%= sharedAssessmentDetail?.senderDetail?.lastName %></span>
+                <span class="field-placeholder"><%= sharedAssessmentDetail?.completionDate %></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Second Page - About This Report -->
+    <div class="page" style="background-color: #ffffff; min-height: 100vh;  position: relative;padding:30px 0 0 0">
+
+        <!-- Header Section -->
+        <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding: 0 80px;">
+            <div style="color: #666; font-size: 18px; display: flex; flex-direction: column; gap: 10px;">
+                <div><%= sharedAssessmentDetail?.completionDate %></div>
+                <div><%= sharedAssessmentDetail?.senderDetail?.firstName %> <%= sharedAssessmentDetail?.senderDetail?.lastName %></div>
+            </div>
+            <div style="">
+                <img src="<%= mediaUrl %><%= companyDetail?.pdfConfig?.logo360Degree %>" alt="i" style="max-width: 85px;">
+            </div>
+        </div>
+
+        <!-- About This Report Section -->
+        <div style="background-color: #e5e5e5; padding: 10px 100px;">
+            <p style="color: #5b749f; font-size: 26px; line-height:36px; margin-bottom: 10px;font-weight:500;">About This Report</p>
+
+            <p style="color: #000; margin-bottom: 15px;">
+                The HWH 360° Feedback Report provides a whole-person view of how you are perceived
+                across key competencies by multiple stakeholder groups, including self, supervisor(s), direct reports,
+                peers, and external
+                partners. The results integrate both Core and Leadership competencies and are presented visually in the
+                HWH Holistic Insight Map for easy interpretation.
+            </p>
+
+            <p style="color: #000; margin-bottom: 10px;">
+                This multi-rater feedback process is designed to support your holistic professional growth as it
+                relates to your work. When used effectively, the survey can help you to:
+            </p>
+
+            <ul style="color: #000; font-size: 18px !important; line-height:24px; margin-left: 20px; margin-bottom: 10px;">
+                <li>Foster open, candid communication between you and your colleagues</li>
+                <li>Gain insight into your professional strengths and areas for development</li>
+                <li>Establish a clear, measurable baseline to track your progress over time</li>
+                <li>Enhance your skill by increasing awareness of how others perceive and experience your contributions
+                </li>
+                <li>Inform ongoing conversations with colleagues so you stay connected to their observations and
+                    suggestions</li>
+            </ul>
+        </div>
+
+        <!-- Rating Scale Section -->
+
+        <div style="background-color: white; border-radius: 8px; padding: 20px 100px 0;">
+            <h3 style="color: #5b749f; font-size: 20px; font-weight: 600; margin-bottom: 5px;">Rating Scale</h3>
+ 
+            <p style="color: #333; line-height: 1.6; margin-bottom: 15px;">
+                The rating scale shown below was used in scoring quantitative feedback.
+            </p>
+ 
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 15px;">
+                <thead>
+                    <tr style="background-color: #5b749f;">
+                        <th
+                            style="color: white; padding: 10px; text-align: left; font-weight: 600; border: 1px solid #ddd;">
+                            Scale Option</th>
+                        <th
+                            style="color: white; padding: 10px; text-align: center; font-weight: 600; border: 1px solid #ddd;">
+                            Assigned Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background-color: #b2c5e4b5;">
+                        <td style="padding: 5px  10px; border: 1px solid #ddd; font-size:14px; color: #000;">Rarely/Never Demonstrated</td>
+                        <td style="padding: 5px  10px; border: 1px solid #ddd; font-size:14px; text-align: center; color: #000;">1</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px  10px; border: 1px solid #ddd; font-size:14px; color: #000;">Inconsistently Demonstrated</td>
+                        <td style="padding: 5px  10px; border: 1px solid #ddd; font-size:14px; text-align: center; color: #000;">2</td>
+                    </tr>
+                    <tr style="background-color: #b2c5e4b5;">
+                        <td style="padding: 5px  10px; border: 1px solid #ddd; font-size:14px; color: #000;">Sometimes Demonstrated</td>
+                        <td style="padding: 5px  10px; border: 1px solid #ddd; font-size:14px; text-align: center; color: #000;">3</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px  10px; border: 1px solid #ddd; font-size:14px; color: #000;">Generally Demonstrated</td>
+                        <td style="padding: 5px  10px; border: 1px solid #ddd; font-size:14px; text-align: center; color: #000;">4</td>
+                    </tr>
+                    <tr style="background-color: #b2c5e4b5;">
+                        <td style="padding: 5px  10px; border: 1px solid #ddd; font-size:14px; color: #000;">Consistently Demonstrated</td>
+                        <td style="padding: 5px  10px; border: 1px solid #ddd; font-size:14px; text-align: center; color: #000;">5</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px  10px; border: 1px solid #ddd; font-size:14px; color: #000;">Frequently Exceptional</td>
+                        <td style="padding: 5px  10px; border: 1px solid #ddd; font-size:14px; text-align: center; color: #000;">6</td>
+                    </tr>
+                    <tr style="background-color: #b2c5e4b5;">
+                        <td style="padding: 5px  10px; border: 1px solid #ddd; font-size:14px; color: #000;">Exceptional – Consistently
+                            Exemplary</td>
+                        <td style="padding: 5px  10px; border: 1px solid #ddd; font-size:14px; text-align: center; color: #000;">7</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px  10px; border: 1px solid #ddd; font-size:14px; color: #000;">Not applicable or Not Observed
+                        </td>
+                        <td style="padding: 5px  10px; border: 1px solid #ddd; font-size:14px; text-align: center; color: #000;">N/A</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+ 
+
+        <!-- Response Summary Section -->
+        <div style="background-color: white; border-radius: 8px; padding: 10px 100px;">
+            <h3 style="color: #5b749f; font-size: 20px; font-weight: 600; margin-bottom: 5px;">Response Summary</h3>
+
+            <p style="color: #333; line-height: 1.6; margin-bottom: 15px;">
+                The following groups of individuals were invited to participate in this review. The 'Nominated' rater
+                count includes the total number of individuals selected to provide feedback.
+            </p>
+
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background-color: #5b749f;">
+                        <th
+                            style="color: white; padding: 10px; text-align: left; font-weight: 600; border: 1px solid #ddd;">
+                            Rater Type</th>
+                        <th
+                            style="color: white; padding: 10px; text-align: center; font-weight: 600; border: 1px solid #ddd;">
+                            Nominated</th>
+                        <th
+                            style="color: white; padding: 10px; text-align: center; font-weight: 600; border: 1px solid #ddd;">
+                            Responded</th>
+                        <th
+                            style="color: white; padding: 10px; text-align: center; font-weight: 600; border: 1px solid #ddd;">
+                            Response Rate</th>
+                    </tr>
+                </thead>
+                 <tbody id="respondentNominated">
+                    <!-- Data from respondentSummary will come here  -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Second Page - Extended -->
+    <div class="page" id="respondentSummaryDivExtended"
+        style="display:none;background-color: #fffefe; min-height: 100vh; padding: 40px 0; position: relative;">
+        <!-- Response Summary Section -->
+        <div style="background-color: white; border-radius: 8px; padding: 10px 100px;">
+
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background-color: #5b749f;">
+                        <th
+                            style="color: white; padding: 12px; text-align: left; font-weight: 600; border: 1px solid #ddd;">
+                            Rater Type</th>
+                        <th
+                            style="color: white; padding: 12px; text-align: center; font-weight: 600; border: 1px solid #ddd;">
+                            Nominated</th>
+                        <th
+                            style="color: white; padding: 12px; text-align: center; font-weight: 600; border: 1px solid #ddd;">
+                            Responded</th>
+                        <th
+                            style="color: white; padding: 12px; text-align: center; font-weight: 600; border: 1px solid #ddd;">
+                            Response Rate</th>
+                    </tr>
+                </thead>
+                <tbody id="respondentNominatedMore">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Third Page - Competency Summary -->
+    <div class="page" style="background-color: #fffefe; min-height: 100vh; padding:30px 0 0 0; position: relative;">
+
+        <!-- Header Section -->
+        <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding: 0 100px;">
+            <div style="color: #666; font-size: 18px; display: flex; flex-direction: column; gap: 10px;">
+                <div><%= sharedAssessmentDetail?.completionDate %></div>
+                <div><%= sharedAssessmentDetail?.senderDetail?.firstName %> <%= sharedAssessmentDetail?.senderDetail?.lastName %></div>
+            </div>
+            <div style="">
+                <img src="<%= mediaUrl %><%= companyDetail?.pdfConfig?.logo360Degree %>" alt="i" style="max-width: 85px;">
+            </div>
+        </div>
+
+        <!-- Competency Summary -->
+        <div style="background-color: #5b749f; padding: 30px 100px;">
+            <h2 style="color: white; font-size: 26px; line-height:36px;  font-weight: 600; margin-bottom: 10px;">Competency Summary</h2>
+            <p class="mid-header-p"style="color: white; ; margin-bottom: 15px;"> This report shows average ratings for each competency in the review segmented by rater group, as well as an overall average.</p>
+        </div>
+
+        <!-- Overall Scores by Competency Section -->
+        <div style="background-color: white; padding: 30px 100px;">
+            <h2 style="color: #5b749f; font-size: 20px; font-weight: 800; margin-bottom: 20px;">
+                Overall Scores by Competency</h2>
+
+            <!-- Core Competency Table -->
+    
+              <table id="competencyTable" style="width: 100%; border-collapse: collapse; margin-bottom:50px;">
+                <thead id="competencyTableHead"></thead>
+                <tbody id="competencyTableBody"></tbody>
+            </table>
+
+            <!-- Leadership Competency Table -->
+            <% if (sharedAssessmentDetail?.leadershipDimensions && sharedAssessmentDetail.leadershipDimensions.length>
+                0) { %>
+                <table id="leadershipTable" style="width: 100%; border-collapse: collapse; margin-bottom: 150px;">
+                    <thead id="leadershipTableHead"></thead>
+                    <tbody id="leadershipTableBody"></tbody>
+                </table>
+            <% } %>
+        </div>
+    </div>
+
+    <!-- Fourth Page - 360 Competency Score Summary  -->
+    <div class="page" style="background-color: #fffefe; min-height: 100vh; padding:30px 0 0 0; position: relative;">
+
+        <!-- Header Section -->
+        <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding: 0 100px;">
+            <div style="color: #666; font-size: 18px; display: flex; flex-direction: column; gap: 10px;">
+                <div><%= sharedAssessmentDetail?.completionDate %></div>
+                <div><%= sharedAssessmentDetail?.senderDetail?.firstName %> <%= sharedAssessmentDetail?.senderDetail?.lastName %></div>
+            </div>
+            <div style="">
+                <img src="<%= mediaUrl %><%= companyDetail?.pdfConfig?.logo360Degree %>" alt="i" style="max-width: 85px;">
+            </div>
+        </div>
+
+        <!-- Competency Summary -->
+         <div style="background-color: #5b749f; padding: 20px 100px;">
+            <h2 style="color: white; font-size: 26px; font-weight: 600; margin-bottom: 10px; line-height: 36px;">360 Competency Score
+                Summary </h2>
+            <p class="mid-header-p" style="color: white; line-height: 1.6; margin-bottom: 15px;"> This report shows your most recent average
+                ratings for each competency in the review
+                segmented by rater group.
+                </p>
+        </div>
+
+        <!-- Bar Graph -->
+        <div style="background-color: white; padding: 20px 80px  ;">
+            <h2 style="font-size: 16px; font-weight: 500; margin: 0; text-align: center;">
+                Overall Scores by Core Competency
+            </h2>
+            <div id="barGraph1" style="width: 900px; height: 420px;  display: flex; 
+            align-items: center; justify-content: center; font-size: 18px; 
+            border-radius: 8px; margin-bottom: 0px;">
+            </div>
+        </div>
+        <!-- Second Bar Graph -->
+         <% if (sharedAssessmentDetail?.leadershipDimensions && sharedAssessmentDetail.leadershipDimensions.length > 0) { %>
+            <div style="background-color: white; padding: 0 80px ;">
+                <h2 style="font-size: 16px; font-weight: 500; margin: 5px; text-align: center;">
+                    Leadership Competencies – Overall Scores
+                </h2>
+                <div id="barGraph2" style="width: 900px; height: 400px;  display: flex; 
+                align-items: center; justify-content: center; font-size: 18px; 
+                border-radius: 8px;margin-bottom: 0px;">
+                </div>
+            </div>
+        <% } %>
+    </div>
+
+    <!-- Fifth Page - Strengths, Growth Areas, and Gap Analysis  -->
+    <div class="page" style="background-color: #fffefe; min-height: 100vh; padding:30px 0 0 0; position: relative;">
+
+        <!-- Header Section -->
+        <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding: 0 100px;">
+            <div style="color: #666; font-size: 18px; display: flex; flex-direction: column; gap: 10px;">
+                <div><%= sharedAssessmentDetail?.completionDate %></div>
+                <div><%= sharedAssessmentDetail?.senderDetail?.firstName %> <%= sharedAssessmentDetail?.senderDetail?.lastName %></div>
+            </div>
+            <div style="">
+                <img src="<%= mediaUrl %><%= companyDetail?.pdfConfig?.logo360Degree %>" alt="i" style="max-width: 85px;">
+            </div>
+        </div>
+
+        <!-- Competency Summary -->
+        <div style="background-color: #5b749f; padding: 20px 100px;">
+            <h2 style="color: white; margin-bottom: 10px; font-size: 26px; line-height:36px;  font-weight: 600;">Strengths, Growth Areas, and Gap Analysis
+            </h2>
+            <p class="mid-header-p" style="color: white; ; margin-bottom: 15px;">This report shows the competencies where you
+                are perceived to excel, the areas with the greatest
+                opportunity for growth, and any gaps between your self-perception and how others see you.
+                These insights are designed to highlight strengths you can leverage, pinpoint specific
+                development priorities, and guide targeted action planning.
+            </p>
+        </div>
+
+        <!-- Strengths TOP 3 -->
+        <div id="strengthDataDiv"></div>
+    </div>
+
+    <!-- Sixth Page - Your 360 Competency Scores Comparison Report  -->
+    <div class="page" style="background-color: #fffefe; min-height: 100vh; padding:30px 0 0 0; position: relative;">
+
+        <!-- Header Section -->
+        <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding: 0 100px;">
+            <div style="color: #666; font-size: 18px; display: flex; flex-direction: column; gap: 10px;">
+                <div><%= sharedAssessmentDetail?.completionDate %></div>
+                <div><%= sharedAssessmentDetail?.senderDetail?.firstName %> <%= sharedAssessmentDetail?.senderDetail?.lastName %></div>
+            </div>
+            <div style="">
+                <img src="<%= mediaUrl %><%= companyDetail?.pdfConfig?.logo360Degree %>" alt="i" style="max-width: 85px;">
+            </div>
+        </div>
+
+        <!-- Competency Summary -->
+        <div style="background-color: #5b749f; padding: 20px 100px;">
+            <h2 style="color: white; font-size: 26px; line-height:36px;  font-weight: 600; margin-bottom: 10px;">Your 360 Competency Scores
+                Comparison Report</h2>
+            <p class="mid-header-p" style="color: white;  margin-bottom: 15px;"> This report shows how your average ratings for each competency in the review segmented by
+                rater group have changed over time.
+                </p>
+        </div>
+
+        <!-- 360 Core Bar Graph -->
+        <div style="background-color: white; padding: 10px 80px;">
+            <h2 style="color: #5b749f; font-size: 20px; font-weight: 500; text-align: center;">
+                360 Core Competency Scores Comparision Over Time
+            </h2>
+
+            <div id="barGraph3" style="width: 850px; height: 380px; display: flex; 
+            align-items: center; justify-content: center; font-size: 18px; 
+            border-radius: 8px;">
+
+            </div>
+        </div>
+
+        <% if (sharedAssessmentDetail?.scoreComparision?.leadershipCompetency && sharedAssessmentDetail.scoreComparision?.leadershipCompetency?.length > 1) { %>
+            <div style="background-color: white; padding:10px 80px;margin-top:10px">
+                <h2 style="color: #5b749f; font-size: 18px; font-weight: 500; text-align: center;">
+                    360 Leadership Competency Scores Comparision Over Time
+                </h2>
+
+                <div id="barGraph4" style="width: 850px; height: 380px;  display: flex; 
+                align-items: center; justify-content: center; font-size: 18px; 
+                border-radius: 8px; ">
+                </div>
+            </div>
+        <% } %>
+    </div>
+
+   <!-- Seventh Page - HWH Holistic Insight Map -->
+    <div class="page" style="background-color: #fffefe; min-height: 100vh; padding:30px 0 0 0; position: relative;">
+          <!-- Header Section -->
+        <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding: 0 100px;">
+            <div style="color: #666; font-size: 18px; display: flex; flex-direction: column; gap: 10px;">
+                <div><%= sharedAssessmentDetail?.completionDate %></div>
+                <div><%= sharedAssessmentDetail?.senderDetail?.firstName %> <%= sharedAssessmentDetail?.senderDetail?.lastName %></div>
+            </div>
+            <div style="">
+                <img src="<%= mediaUrl %><%= companyDetail?.pdfConfig?.logo360Degree %>" alt="i" style="max-width: 85px;">
+            </div>
+        </div>
+ 
+        <!-- Competency Summary -->
+        <div style="background-color: #5b749f; padding: 30px 100px; margin-bottom: 40px;">
+            <h2 style="color: white; font-size: 26px; line-height:36px; font-weight: 600; margin-bottom: 10px;">HWH Holistic Insight Map
+            </h2>
+            <p class="mid-header-p" style="color: white; line-height: 1.6; margin-bottom: 5px;"> The HWH Holistic Insight Map below shows
+                scores for each rating group across all twelve
+                competencies. Radar charts are useful in easily spotting gaps between rater groups' perceptions
+                and observations of an individual's behaviors. More favorable scores fall toward the outside of the
+                chart. </p>
+        </div>
+ 
+        <div style=" display: flex; align-items: center; justify-content: center; width: 100%; height: 730px;">
+            <canvas id="radarChart" style="width: 100%; height: 100%;  display: block"></canvas>
+        </div>
+    </div>
+ 
+    <!-- Eighth Page - Individual Review Items – Enhanced  -->
+    <div id="questionWithGraphContainer"></div>
+
+    <!-- Ninth Page - Open Ended Questions   -->
+    <!-- Open Ended Questions  -->
+    <div class="page tenth-page" style="min-height: 100vh; padding:0; position: relative;">
+
+        <!-- Header Section -->
+        <div class="running-header"
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding: 0 100px;">
+            <div style="color: #666; font-size: 18px; display: flex; flex-direction: column; gap: 10px;">
+                <div><%= sharedAssessmentDetail?.completionDate %></div>
+                <div><%= sharedAssessmentDetail?.senderDetail?.firstName %> <%= sharedAssessmentDetail?.senderDetail?.lastName %></div>
+            </div>
+            <div style="">
+                 <img src="<%= mediaUrl %><%= companyDetail?.pdfConfig?.logo360Degree %>" alt="i" style="max-width: 85px;">
+            </div>
+        </div>
+
+     <!-- Open Ended Questions -->
+        <div style="background-color: #5b749f; padding: 30px 100px;">
+            <h2 style="color: white; font-size: 26px; line-height:36px; font-weight: 600; margin-bottom: 10px;">Open Ended Questions </h2>
+            <p style="color: white; line-height: 1.6; margin-bottom: 15px;">
+                All respondents were asked to provide open-ended commentary. The comments below are segmented by question and are presented exactly as they were entered by the respondent.
+            </p>
+        </div>
+        
+        <div class="ques_section" style="padding: 0;" id="quesContainer"></div>
+        <!-- Running Footer for all pages (will be positioned by CSS) -->
+        <div class="running-footer" style="padding:20px; background: transparent; color: white; text-align: center;">
+        </div>
+    </div>
+
+
+    <!-- Thank You Page -   -->
+        <div class="page" style=" background-color: #ffffff; min-height: 100vh; padding: 30px;">
+        <div style="display:block; padding: 35px; position: relative;">
+            <span
+                style="background-color: rgb(83,66,53); background-image: linear-gradient(to right,  rgb(91,116,159) 0%, rgb(91,116,159) 26%, rgb(83,66,53) 24%, rgb(83,66,53) 45%,  rgb(202,125,30) 30%, 
+            rgb(202,125,30) 63%,rgb(181,156,103) 25%, rgb(181,156,103) 82%, rgb(60,96,91) 50%,  rgb(60,96,91) 100% ); height: 200px; width: 100%; display: block; position: absolute; top: 0; left: 0; z-index: 0;"></span>
+            <span
+                style="background-color: rgb(83,66,53); background-image: linear-gradient(to bottom, rgb(83,66,53) 0%, rgb(83,66,53) 33%,  rgb(202,125,30) 32%, 
+            rgb(202,125,30) 65%,rgb(181,156,103) 50%, rgb(181,156,103) 100% );  width: 100%; display: block; position: absolute; top: 200px; left: 0; z-index: 0; bottom: 200px"></span>
+            <div
+                style="display: flex;flex-direction: column;background: #ffffff;position: relative;z-index: 9;padding: 40px;min-height: calc(100vh - 180px);justify-content: center;">
+
+                <div
+                    style="color: #000000;position: relative;display: flex;flex-direction: column;align-items: center;gap: 40px; justify-content: center;">
+                    <p style="color: #000000; text-align: center; font-size:16px;">
+                        Thank you for your commitment to Happy Whole Humanizing your life and relationships!
+                    </p>
+                    <p style=" text-align: center;  color: #000000; line-height: 28px !important; font-size:16px;">
+                        In the spirit of continuous improvement and agile wellness, we recommend that you reinitiate this
+                        assessment on a regular basis to measure your progress and tune in to areas that need
+                        attention.
+                    </p>
+
+                    <p style="display: flex; justify-content: center;">
+                        <img src="https://happywholehuman-dev.s3.us-east-2.amazonaws.com/assets/pdf-assets/companyLogo.png"
+                            style="width: 100%; max-width: 300px; display: flex; justify-content: center;"
+                            alt="signature" />
+                    </p>
+                    <h2
+                        style="color: #000000; font-size: 24px; line-height: 28px; font-weight: 700; text-align: center;">
+                        Happy Whole Human Institute of Holistic Wellness.</h2>
+                    <!-- <p style="font-family: Poppins; font-size: 18px; color: #000000; text-align: center; line-height: 32px;">
+                        10900 Research Blvd, Suite 160C-2773, Austin, Texas, 78759, USA
+                        <br> Telephone: +1 (512) 676-5817 <br> Email:
+                        support@happywholehuman.com
+                    </p> -->
+                     <p style="font-family: Poppins; font-size: 18px; color: #000000; text-align: center; line-height: 32px;">
+                        <% if (Array.isArray(companyAddress) && companyAddress.length > 0) { %>
+                        <% companyAddress.forEach((addr, idx) => { %>
+                            <%= addr.region %>: <%= addr.street_address %> <%= addr.city %>, <%= addr.state %> <%= addr.zip_code %> <%= addr.country %>
+                            <br/>
+                        <% }) %>
+                        <% } %>
+                        <% if (companyDetail?.primaryContact?.primaryMobileNumber && companyDetail?.primaryContact?.primaryMobileNumber!="") { %>
+                        Telephone: <%= companyDetail?.primaryContact?.primaryMobileNumber %> <br />
+                        <% } %>
+                        <% if (companyDetail?.primaryContact?.primaryEmail && companyDetail?.primaryContact?.primaryEmail!="") { %>
+                        Email: <%= companyDetail?.primaryContact?.primaryEmail %><br />
+                        <% } %>
+            </p>
+                </div>
+            </div>
+            <span
+                style="background-image: linear-gradient(to right,  rgb(60,96,91) 0%, rgb(60,96,91) 26%, rgb(83,66,53) 24%, rgb(83,66,53) 45%,  rgb(202,125,30) 30%, 
+            rgb(202,125,30) 63%,rgb(181,156,103) 25%, rgb(181,156,103) 82%, rgb(91,116,159) 50%,  rgb(91,116,159) 100% ); height: 200px; width: 100%; display: block; position: absolute; bottom: 0; left: 0; z-index: 0;"></span>
+        </div>
+    </div>
+     
+    <script type="text/javascript">
+        const senderDetail          =  <%- JSON.stringify(sharedAssessmentDetail?.senderDetail) %>;
+        const respondentSummary     =  <%- JSON.stringify(sharedAssessmentDetail?.respondentSummary) %>;
+        const otherDimensions       =  <%- JSON.stringify(sharedAssessmentDetail?.otherDimensions) %>;
+        const leadershipDimensions  =  <%- JSON.stringify(sharedAssessmentDetail?.leadershipDimensions) %>;
+        const strengthData          =  <%- JSON.stringify(sharedAssessmentDetail?.strengthData) %>;
+        const quesData              =  <%- JSON.stringify(sharedAssessmentDetail?.questionData) %>;
+        const scoreComparision      =  <%- JSON.stringify(sharedAssessmentDetail?.scoreComparision) %>;
+        const completionDate        =  <%- JSON.stringify(sharedAssessmentDetail?.completionDate) %>;
+        const openEndQues           =  <%- JSON.stringify(sharedAssessmentDetail?.openEndedQuestions) %>;
+        const companyDetail         =  <%- JSON.stringify(companyDetail) %>;    
+        const mediaUrl              =  <%- JSON.stringify(mediaUrl) %>;    
+
+      function setupRunningHeaderFooter() {
+            // Test if position: running is supported
+            const testDiv = document.createElement('div');
+            testDiv.style.position = 'running(test)';
+            const supportsRunning = testDiv.style.position === 'running(test)';
+            
+            if (!supportsRunning) {
+                // Apply fallback method with fixed positioning
+                const header = document.querySelector('.running-header');
+                const footer = document.querySelector('.running-footer');
+                const tenthPage = document.querySelector('.tenth-page');
+                
+                if (header) {
+                    header.className = 'running-header-fallback';
+                    header.style.display = 'flex';
+                }
+                
+                if (footer) {
+                    footer.className = 'running-footer-fallback';
+                    footer.style.display = 'block';
+                }
+                
+                if (tenthPage) {
+                    tenthPage.classList.add('tenth-page-with-fixed');
+                }
+            }
+        }
+
+        // Run setup after DOM is loaded
+        document.addEventListener('DOMContentLoaded', setupRunningHeaderFooter);
+
+        // Load Google Charts
+        google.charts.load('current', { packages: ['corechart', "bar"] });
+
+        google.charts.setOnLoadCallback(function () {
+            drawOverallScoreGraphs()
+            drawOverAllScoreComparisionGraphs()
+            drawQuestionListGraph();
+        });
+
+
+        window.onload = function () {
+            getRespondentNominationData(respondentSummary); 
+            populateCoreCompetencyTable(otherDimensions);
+            if (leadershipDimensions?.length > 0) {
+                populateLeadshipCompetencyTable(leadershipDimensions)
+            }
+            getStrengthAndGrowthArea()
+            drawRadarChart();
+            populateOpenEndQuestions();
+        };
+
+
+        // ******************* Create Repondent Nomination Tbale*************************************
+        function splitSummary(summaryData) {
+            // Ensure summaryData is an array
+            if (!Array.isArray(summaryData)) return { summaryArray1: [], summaryArray2: [] };
+
+            // Slice first 7 elements
+            const summaryArray1 = summaryData.slice(0, 2);
+
+            // Slice remaining elements
+            const summaryArray2 = summaryData.length > 2 ? summaryData.slice(2) : [];
+
+            return { summaryArray1, summaryArray2 };
+        }
+
+        function getRespondentNominationData(summaryData) {
+            const { summaryArray1, summaryArray2 } = splitSummary(summaryData);
+
+            // Table 1: summaryArray1
+            const tbody1 = document.getElementById('respondentNominated');
+            tbody1.innerHTML = '';
+
+            summaryArray1.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.style.backgroundColor = '#f5f5f5';
+                tr.innerHTML = `
+                    <td style="padding: 10px; border: 1px solid #ddd; color: #000;">${item.respondentTypeName}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd; text-align: center; color: #666; font-size: 12px;">${item.totalNominated}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd; text-align: center; color: #666; font-size: 12px;">${item.totalCompleted}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd; text-align: center; color: #666; font-size: 12px;">${item.responseRate}</td>
+                `;
+                tbody1.appendChild(tr);
+            });
+
+            // Table 2: summaryArray2 (if any)
+            const tbody2 = document.getElementById('respondentNominatedMore');
+            tbody2.innerHTML = '';
+
+            if (summaryArray2.length > 0) {
+                document.getElementById("respondentSummaryDivExtended").style.display = "block";
+
+                summaryArray2.forEach(item => {
+                    const tr = document.createElement('tr');
+                    tr.style.backgroundColor = '#f5f5f5';
+                    tr.innerHTML = `
+                        <td style="padding: 10px; border: 1px solid #ddd; color: #000;">${item.respondentTypeName}</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center; color: #666; font-size: 12px;">${item.totalNominated}</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center; color: #666; font-size: 12px;">${item.totalCompleted}</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center; color: #666; font-size: 12px;">${item.responseRate}</td>
+                    `;
+                    tbody2.appendChild(tr);
+                });
+            } else {
+                document.getElementById("respondentSummaryDivExtended").style.display = "none";
+            }
+        }
+
+        // *******************************Create Core competency Table ***********************************
+        function populateCoreCompetencyTable(data) {
+                const table = document.getElementById('competencyTable');
+                const thead = document.getElementById('competencyTableHead');
+                const tbody = document.getElementById('competencyTableBody');
+
+                tbody.innerHTML = '';
+                thead.innerHTML = '';
+
+                if (!data || data.length === 0) {
+                    table.style.display = 'none'; // Hide table if no data
+                    return;
+                }
+
+                table.style.display = 'table'; // Show table
+
+                // Get all unique keys from all rows (to handle inconsistent data)
+                const allKeys = Array.from(
+                    new Set(
+                        data.flatMap(obj => Object.keys(obj))
+                    )
+                );
+
+                // Create thead dynamically
+                const headerRow = document.createElement('tr');
+                headerRow.style.backgroundColor = '#5b749f'; // bluish
+
+                allKeys.forEach(key => {
+                    const th = document.createElement('th');
+                    th.style.color = 'white'; // white
+                    th.style.padding = '6px 12px';
+                    th.style.textAlign = key === 'dimensionName' ? 'left' : 'center';
+                    th.style.fontWeight = '500';
+                    th.style.fontSize = '14px';
+                    th.style.border = '1px solid #ddd';
+                    th.textContent = key === 'dimensionName' ? 'Core Competency' : key==="OverallAvg"?"Overall Average":key;
+                    headerRow.appendChild(th);
+                });
+
+                thead.appendChild(headerRow);
+
+                // Populate tbody dynamically
+                data.forEach((item, index) => {
+                    const tr = document.createElement('tr');
+                    tr.style.backgroundColor = index % 2 === 0 ? '#b2c5e4b5' : '#ffffff';
+
+                    allKeys.forEach(key => {
+                        const td = document.createElement('td');
+                        td.style.padding = '6px 12px';
+                        td.style.textAlign = key === 'dimensionName' ? 'left' : 'center';
+                        td.style.color = '#000';
+                        td.style.fontSize = '14px';
+                        // td.style.fontWeight = key === 'dimensionName' ? '500' : '400';
+                        td.style.border = '1px solid #ddd';
+
+                        // Handle null, undefined, empty string, or NaN
+                        let value = item[key];
+                        if (value === null || value === undefined || value === '' || Number.isNaN(value)) {
+                            value = '-';
+                        }
+
+                        // Format numeric values (optional rounding)
+                        if (typeof value === 'number') {
+                            value = value.toFixed(1);
+                        }
+
+                        td.textContent = value;
+                        tr.appendChild(td);
+                    });
+
+                    tbody.appendChild(tr);
+                });
+            }
+
+        // *************************************Create Leadership  competency Table *************************************=
+        function populateLeadshipCompetencyTable(data) {
+            const table = document.getElementById('leadershipTable');
+            const thead = document.getElementById('leadershipTableHead');
+            const tbody = document.getElementById('leadershipTableBody');;
+
+                tbody.innerHTML = '';
+                thead.innerHTML = '';
+
+                if (!data || data.length === 0) {
+                    table.style.display = 'none'; // Hide table if no data
+                    return;
+                }
+
+                table.style.display = 'table'; // Show table
+
+                // Get all unique keys from all rows (to handle inconsistent data)
+                const allKeys = Array.from(
+                    new Set(
+                        data.flatMap(obj => Object.keys(obj))
+                    )
+                );
+
+                // Create thead dynamically
+                const headerRow = document.createElement('tr');
+                headerRow.style.backgroundColor = '#5b749f'; // bluish
+
+                allKeys.forEach(key => {
+                    const th = document.createElement('th');
+                    th.style.color = 'white'; // white
+                    th.style.padding = '6px 12px';
+                    th.style.textAlign = key === 'dimensionName' ? 'left' : 'center';
+                    th.style.fontWeight = '500';
+                    th.style.fontSize = '14px';
+                    th.style.border = '1px solid #ddd';
+                    th.textContent = key === 'dimensionName' ? 'Leadership Competency' : key==="OverallAvg"?"Overall Average":key;
+                    headerRow.appendChild(th);
+                });
+
+                thead.appendChild(headerRow);
+
+                // Populate tbody dynamically
+                data.forEach((item, index) => {
+                    const tr = document.createElement('tr');
+                    tr.style.backgroundColor = index % 2 === 0 ? '#b2c5e4b5' : '#ffffff';
+
+                    allKeys.forEach(key => {
+                        const td = document.createElement('td');
+                        td.style.padding = '6px 12px';
+                        td.style.textAlign = key === 'dimensionName' ? 'left' : 'center';
+                        td.style.color = '#000';
+                        td.style.fontSize = '14px';
+                        // td.style.fontWeight = key === 'dimensionName' ? '500' : '400';
+                        td.style.border = '1px solid #ddd';
+
+                        // Handle null, undefined, empty string, or NaN
+                        let value = item[key];
+                        if (value === null || value === undefined || value === '' || Number.isNaN(value)) {
+                            value = '-';
+                        }
+
+                        // Format numeric values (optional rounding)
+                        if (typeof value === 'number') {
+                            value = value.toFixed(1);
+                        }
+
+                        td.textContent = value;
+                        tr.appendChild(td);
+                    });
+
+                    tbody.appendChild(tr);
+                });
+            }
+
+        //****************************************Overall Score bar charts**********************************************//
+        function drawOverallScoreGraphs() {
+                // =================== OTHER DIMENSIONS ===================
+                if (!otherDimensions || otherDimensions.length === 0) return;
+
+                // Step 1: Extract all keys
+                const allKeys = Object.keys(otherDimensions[0]).filter(k => k !== 'dimensionName');
+
+                // Step 2: Filter out keys where all values are invalid
+                const validKeys = allKeys.filter(k =>
+                    otherDimensions.some(d => d[k] !== null && d[k] !== undefined && !Number.isNaN(d[k]))
+                );
+
+                if (validKeys.length === 0) return;
+
+                // ✅ Rename "OverallAvg" to "Overall Average" for display
+                const header = ['Dimension', ...validKeys.map(k => k === 'OverallAvg' ? 'Overall Average' : k)];
+
+                // Step 3: Build data rows
+                const dataArray = [header];
+                otherDimensions.forEach(d => {
+                    const row = [d.dimensionName];
+                    validKeys.forEach(k => row.push(d[k] !== null && d[k] !== undefined ? d[k] : 0));
+                    dataArray.push(row);
+                });
+
+                // Step 4: Convert to DataTable
+                const data1 = google.visualization.arrayToDataTable(dataArray);
+
+                // Step 5: Build series dynamically
+                const series = {};
+                validKeys.forEach((col, idx) => {
+                    if (col === "OverallAvg") {
+                        series[idx] = { type: 'line', color: 'black', lineWidth: 2, pointSize: 6 };
+                    } else {
+                        series[idx] = { type: 'bars' };
+                    }
+                });
+
+                // Step 6: Chart options
+                const options1 = {
+                    vAxis: {
+                        title: 'Score (1-7)',
+                        titleTextStyle: { bold: true, fontSize: 14, color: '#000' },
+                        viewWindow: { min: 0, max: 7 },
+                        ticks: [0, 1, 2, 3, 4, 5, 6, 7]
+                    },
+                    hAxis: {
+                        slantedText: true, slantedTextAngle: 40,
+                        textPosition: 'out',
+                        textStyle: { fontSize: 10 }
+                    },
+                    chartArea: { left: 50, right: 30, top: 10, bottom: 200 },
+                    legend: { position: 'bottom', textStyle: { fontSize: 12 } },
+                    seriesType: 'bars',
+                    series: series
+                };
+
+                const chart = new google.visualization.ComboChart(document.getElementById("barGraph1"));
+                chart.draw(data1, options1);
+
+            // =================== LEADERSHIP DIMENSIONS ===================
+            if (!leadershipDimensions || leadershipDimensions.length === 0) return;
+
+            const allKeysLeader = Object.keys(leadershipDimensions[0]).filter(k => k !== 'dimensionName');
+            const validKeysLeader = allKeysLeader.filter(k =>
+                leadershipDimensions.some(d => d[k] !== null && d[k] !== undefined && !Number.isNaN(d[k]))
+            );
+
+            if (validKeysLeader.length === 0) return;
+
+            //  Rename "OverallAvg" to "Overall Average" for display
+            const headerLeader = ['Dimension', ...validKeysLeader.map(k => k === 'OverallAvg' ? 'Overall Average' : k)];
+
+            const dataArrayLeader = [headerLeader];
+            leadershipDimensions.forEach(d => {
+                const row = [d.dimensionName];
+                validKeysLeader.forEach(k => row.push(d[k] !== null && d[k] !== undefined ? d[k] : 0));
+                dataArrayLeader.push(row);
+            });
+
+            const dataLeader = google.visualization.arrayToDataTable(dataArrayLeader);
+
+            const seriesLeader = {};
+            validKeysLeader.forEach((col, idx) => {
+                if (col === "OverallAvg") {
+                    seriesLeader[idx] = { type: 'line', color: 'black', lineWidth: 2, pointSize: 6 };
+                } else {
+                    seriesLeader[idx] = { type: 'bars' };
+                }
+            });
+
+            const optionsLeader = {
+                vAxis: {
+                    title: 'Score (1-7)',
+                    titleTextStyle: { bold: true, fontSize: 14, color: '#000' },
+                    viewWindow: { min: 0, max: 7 },
+                    ticks: [0, 1, 2, 3, 4, 5, 6, 7]
+                },
+                hAxis: {
+                    slantedText: true, slantedTextAngle: 40,
+                    textPosition: 'out',
+                    textStyle: { fontSize: 10 }
+                },
+                chartArea: { left: 70, right: 30, top: 10, bottom: 200 },
+                legend: { position: 'bottom', textStyle: { fontSize: 12 } },
+                seriesType: 'bars',
+                series: seriesLeader
+            };
+
+            const chartLeader = new google.visualization.ComboChart(document.getElementById("barGraph2"));
+            chartLeader.draw(dataLeader, optionsLeader);
+        }
+
+        //****************************************Overall Score Comparision**********************************************//
+        function drawOverAllScoreComparisionGraphs() {
+            var data = google.visualization.arrayToDataTable(scoreComparision?.coreCompetency);
+
+            var options = {
+                vAxis: {
+                    title: 'Average Score (1-7)',
+                    titleTextStyle: {
+                        bold: true,
+                        fontSize: 16,
+                        color: '#000',
+                    },
+                    viewWindow: { min: 0, max: 7 },
+                    ticks: [0, 1, 2, 3, 4, 5, 6, 7]
+                },
+                hAxis: { slantedText: true, slantedTextAngle: 30 },
+                chartArea: { left: 70, right: 10, top: 10, bottom: 150, width: '90%' },
+                colors: ['#a8c6ec', '#3c81b0', '#024f7d'],  // light, medium, dark blue
+                bar: { groupWidth: '70%' },
+                legend: {
+                    position: 'bottom', alignment: 'center',
+                    textStyle: { fontSize: 14 }
+                },
+                annotations: {
+                    alwaysOutside: true,
+                    textStyle: {
+                        fontSize: 12,
+                        color: '#000',
+                    }
+                }
+            };
+            var chart = new google.visualization.ColumnChart(document.getElementById('barGraph3'));
+            chart.draw(data, options);
+            
+             if(scoreComparision?.leadershipCompetency.length >1 ){
+                // ================= Second Chart =================
+                var data2 = google.visualization.arrayToDataTable(scoreComparision?.leadershipCompetency)
+
+                var options2 = {
+                    vAxis: {
+                        title: 'Average Score (1-7)',
+                        titleTextStyle: {
+                            bold: true,
+                            fontSize: 16,
+                            color: '#000',
+                        },
+                        viewWindow: { min: 0, max: 7 },
+                        ticks: [0, 1, 2, 3, 4, 5, 6, 7]
+                    },
+                    hAxis: { slantedText: true, slantedTextAngle: 30 },
+                    chartArea: { left: 70, right: 10, top: 10, bottom: 150 , width: '90%'  },
+                    colors: ['#a8c6ec', '#3c81b0', '#024f7d'],  // light, medium, dark blue
+                    bar: { groupWidth: '70%' },
+                    legend: { position: 'bottom' ,alignment: 'center',},
+                    annotations: {
+                        alwaysOutside: true,
+                        textStyle: {
+                            fontSize: 12,
+                            color: '#000',
+                        }
+                    }
+                };
+
+                var chart = new google.visualization.ColumnChart(document.getElementById('barGraph4'));
+                chart.draw(data2, options2);
+             }
+          
+        }
+
+        //*************************************Get Strength & Growth Area top 3**********************************************//
+        function getStrengthAndGrowthArea(config = {}) {
+            let data = strengthData;
+            const {
+                strengthThreshold = 6.0,
+                growthThreshold = 5.0,
+                slightGapMin = 0.31,
+                slightGapMax = 0.70,
+                largeGapThreshold = 0.70
+            } = config;
+
+            // Process each dimension
+            const processedData = data.map(dim => {
+                // Collect numeric values of other raters (ignore Self, dimensionName, OverallAvg, etc.)
+                const otherRaters = Object.keys(dim)
+                    .filter(key => !['Self', 'dimensionName', 'growthArea', 'strengthArea', 'gapArea', 'OverallAvg'].includes(key))
+                    .map(key => dim[key])
+                    .filter(val => typeof val === 'number');
+
+                const othersAvg = otherRaters.length > 0
+                    ? otherRaters.reduce((sum, val) => sum + val, 0) / otherRaters.length
+                    : 0;
+
+                const selfScore = (typeof dim.Self === 'number') ? dim.Self : null;
+                const gap = (selfScore !== null) ? Math.abs(selfScore - othersAvg) : null;
+
+                return {
+                    dimensionName: dim.dimensionName,
+                    self: selfScore,
+                    othersAvg: othersAvg,
+                    overallAvg: dim.OverallAvg || othersAvg,
+                    gap: gap,
+                    gapType: (gap !== null)
+                        ? (gap > largeGapThreshold ? 'large' : (gap >= slightGapMin && gap <= slightGapMax ? 'slight' : 'none'))
+                        : 'none',
+                    selfHigher: (selfScore !== null) ? selfScore > othersAvg : null,
+                    strengthArea: dim.strengthArea || '',
+                    growthArea: dim.growthArea || '',
+                    gapArea: dim.gapArea || ''
+                };
+            });
+    
+            // Strengths: overallAvg >= threshold and strengthArea has content
+            const strengths = processedData
+                .filter(dim => dim?.strengthArea?.en.trim() !== '' && dim.overallAvg >= strengthThreshold)
+                .sort((a, b) => b.overallAvg - a.overallAvg)
+                .slice(0, 3)
+                .map(dim => ({
+                    dimensionName: dim.dimensionName,
+                    score: dim.overallAvg,
+                    description: dim?.strengthArea
+                }));
+
+            // Growth Areas: overallAvg < threshold and growthArea has content
+            const growthAreas = processedData
+                .filter(dim => dim.growthArea?.en?.trim() !== '' && dim.overallAvg < growthThreshold)
+                .sort((a, b) => a.overallAvg - b.overallAvg)
+                .slice(0, 3)
+                .map(dim => ({
+                    dimensionName: dim.dimensionName,
+                    score: dim.overallAvg,
+                    description: dim?.growthArea?.en
+                }));
+
+            // Gap Analysis: only include dimensions where self exists and gapType is not 'none'
+            const gaps = processedData
+                .filter(dim => dim?.gapArea?.en?.trim() !== '' && dim.gapType !== 'none' && dim.self !== null)
+                .sort((a, b) => b.gap - a.gap)
+                .slice(0, 3)
+                .map(dim => ({
+                    dimensionName: dim.dimensionName,
+                    gap: dim.gap.toFixed(2),
+                    gapType: dim.gapType,
+                    selfScore: dim.self,
+                    othersScore: dim.othersAvg.toFixed(1),
+                    selfHigher: dim.selfHigher,
+                    description: dim?.gapArea?.en
+                }));
+
+            // ========== BUILD HTML ==========
+            let html = '';
+
+            if (strengths.length > 0) {
+                const strengthItems = strengths.map((s, i) => `
+                    <div style="margin-bottom: 15px;">
+                        ${i + 1}. ${s.dimensionName} – ${s.description}
+                    </div>
+                `).join('');
+
+                html += `
+                    <div style="background-color: white; padding: 30px 100px; margin-top: 20px;">
+                        <h2 style="color: #fff; font-size: 20px; font-weight: 600; margin-bottom: 10px; background-color: #024f7d; padding:5px 15px; border-radius: 2px; width: fit-content;">
+                            Strengths (Top 3)
+                        </h2>
+                        <div style="color: #000; font-size: 16px !important;">
+                            ${strengthItems}
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (growthAreas.length > 0) {
+                const growthItems = growthAreas.map((g, i) => `
+                    <div style="margin-bottom: 15px;">
+                        ${i + 1}. ${g.dimensionName} – ${g.description}
+                    </div>
+                `).join('');
+
+                html += `
+                    <div style="background-color: white; padding: 0 100px; margin: 30px 0;">
+                        <h2 style="color: #fff; font-size: 20px; font-weight: 600; margin-bottom: 10px; background-color: #e67e22; padding: 5px 15px; border-radius: 2px; width: fit-content;">
+                            Priority Growth Areas (Top 3)
+                        </h2>
+                        <div style="color: #000; font-size: 16px !important;">
+                            ${growthItems}
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (gaps.length > 0) {
+                const gapItems = gaps.map((g, i) => `
+                    <div style="margin-bottom: 15px;">
+                        ${i + 1}. ${g.dimensionName} ${g.gapType === 'large' ? '(Large Gap)' : '(Small Gap)'} – ${g.description}
+                    </div>
+                `).join('');
+
+                html += `
+                    <div style="background-color: white; padding: 30px 100px 0px; margin-bottom: 170px;">
+                        <h2 style="color: #fff; font-size: 20px; font-weight: 600; margin-bottom: 10px; background-color: #16a085; padding: 5px 15px; border-radius: 2px; width: fit-content;">
+                            Gap Analysis (Self vs. Others)
+                        </h2>
+                        <div style="color: #000; font-size: 16px !important;">
+                            ${gapItems}
+                        </div>
+                    </div>
+                `;
+            }
+            // Render to DOM
+            const container = document.getElementById("strengthDataDiv");
+            if (container) {
+                container.innerHTML = html;
+            } else {
+                console.error(`Container with ID 'strengthDataDiv' not found`);
+            }
+        }
+
+        //****************************************RADAR CHART**********************************************//
+        function drawRadarChart() {
+           
+            let dimensions = otherDimensions.concat(leadershipDimensions)
+            if (!dimensions || dimensions.length === 0) return;
+
+            // Step 1: Extract all unique keys from first object
+            const keys = Object.keys(dimensions[0]).filter(k => k !== 'dimensionName');
+
+            // Step 2: Extract labels (dimension names)
+            const labels = dimensions.map(d => d.dimensionName);
+            // Step 3: Build datasets dynamically
+            const colors = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd', '#c1d830', '#eb882f'];
+            const datasets = keys.map((key, idx) => {
+            return {
+                //change label for display only
+                label: key === 'OverallAvg' ? 'Overall Average' : key,
+                data: dimensions.map(d => d[key] !== undefined ? d[key] : 0),
+                borderColor: key === 'OverallAvg' ? 'black' : colors[idx % colors.length],
+                backgroundColor: key === 'OverallAvg' ? 'rgba(0,0,0,0.1)' : 'rgba(214, 216, 203, 0.3)',
+                borderWidth: 2,
+                pointRadius: 4
+            };
+        });
+             const radarData = {
+                labels,
+                datasets
+            };
+            const radarOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                aspectRatio: 2,    //aspectRatio: 2 means width = 2x height → enough space for legend
+                layout: {
+                    padding: {
+                    top: 0 , // push legend down
+                    right: 30,  // spacing from chart
+                    
+                }
+                },
+                plugins: {
+                legend: {
+                  display: true,
+                  position: 'right',
+                  align: 'start',
+                  labels: {
+                generateLabels: function(chart) {
+                  const datasets = chart.data.datasets;
+                  return datasets.map((dataset, i) => ({
+                    text: dataset.label,
+                    fillStyle: dataset.borderColor,      // remove box fill
+                    strokeStyle: dataset.borderColor,   // use line color
+                    lineWidth: 1,
+                    hidden: !chart.isDatasetVisible(i),
+                    datasetIndex: i
+                  }));
+                },
+                boxWidth: 30,
+                boxHeight: 2,
+                font: { size: 14 },
+                color: '#000',
+                // padding: 10
+                padding: 4,           // ⬅ reduce padding (was 10)
+            },
+              title: {
+                display: true,
+                text: 'Rater Group',
+                color: '#000',
+                font: { size: 14, weight: 'bold' },
+                padding: { top: 80, bottom: 2}
+              }
+            },
+            title: {
+              display: true,
+              text: 'HWH Holistic Insight Map',
+              font: { size: 24, weight: 'bold' },
+              color: '#5b749f',
+              padding: { top: 30, bottom: 0 }
+            }
+        },
+
+            scales: {
+                r: {
+                    min: 0,
+                    max: 7,
+                    ticks: {
+                        stepSize: 1,
+                        color: '#000000',
+                        font: { size: 12 }
+                    },
+                    pointLabels: { display: false,padding:0 },
+                    grid: { color: '#e0e0e0' },
+                    angleLines: { color: '#e0e0e0' }
+                }
+            }
+        };
+            //Move labels inside the charts
+            const moveLabelsInsidePlugin = {
+              id: 'moveLabelsInside',
+              afterDraw(chart) {
+                const { ctx, scales } = chart;
+                const scale = scales.r;
+            
+                ctx.save();
+                ctx.fillStyle = '#000000';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.font = 'bold 12px Arial';
+            
+                scale._pointLabels.forEach((label, index) => {
+                  const angle = scale.getIndexAngle(index) - Math.PI / 2;
+                  const radius = scale.drawingArea * 0.88; // slightly reduced to prevent edge overflow
+                  const x = scale.xCenter + Math.cos(angle) * radius;
+                  const y = scale.yCenter + Math.sin(angle) * radius;
+                
+                  //  Split long labels into multiple lines
+                  const words = label.split(' ');
+                  const lines = [];
+                  let currentLine = '';
+                
+                  words.forEach(word => {
+                    const testLine = currentLine ? `${currentLine} ${word}` : word;
+                    const { width } = ctx.measureText(testLine);
+                    if (width < 10) currentLine = testLine; // max width for one line
+                    else {
+                      lines.push(currentLine);
+                      currentLine = word;
+                    }
+                  });
+                  lines.push(currentLine);
+              
+                  //  Adjust position slightly for top/bottom labels to avoid touching
+                  let yOffset = 0;
+                  if (angle < -Math.PI / 3 || angle > Math.PI / 3) yOffset = 8;
+              
+                  //  Draw each line
+                  lines.forEach((line, i) => {
+                    ctx.fillText(line, x, y + (i - lines.length / 2) * 14 + yOffset);
+                  });
+                });
+            
+                ctx.restore();
+              }
+            };
+
+
+            //Adjust legent
+            const shiftRightLegendDownPlugin = {
+                id: 'shiftRightLegendDownPlugin',
+                beforeInit(chart) {
+                    const originalFit = chart.legend.fit;
+                    chart.legend.fit = function fit() {
+                    originalFit.bind(chart.legend)();
+                    if (chart.options.plugins.legend.position === 'right') {
+                        this.top += 10;
+                        this.left += 80;   //move the legend
+                    }
+                    };
+                }
+            };
+
+            // adjust chart position
+            const adjustRadarPositionPlugin = {
+                id: 'adjustRadarPositionPlugin',
+                afterLayout(chart) {
+                  const rScale = chart.scales.r;
+                  if (rScale) {
+                    // rScale.yCenter -= 100;  // shift radar chart upward by 100px (adjust as needed)
+                    rScale.xCenter += 100;
+                }
+                }
+            };
+
+            const ctx = document.getElementById('radarChart').getContext('2d');
+            const radarChart = new Chart(ctx, {
+                type: 'radar',
+                data: radarData,
+                options: radarOptions,
+                plugins: [moveLabelsInsidePlugin,shiftRightLegendDownPlugin,adjustRadarPositionPlugin]
+            });
+
+        }
+
+        //***************************************Question List with Graph*********************************//
+     
+ 
+ function drawQuestionListGraph() {
+    const colors = ["#ff7b22", "#44b1f6", "#aed341", "#fcdb48", "#7e69b1", "#ff7b22", "#44b1f6", "#aed341", "#fcdb48", "#7e69b1"];
+    const container = document.getElementById('questionWithGraphContainer');
+    container.innerHTML = '';
+
+    let pageNum = 0;
+    let currentPageNumber = 6; // start numbering from 6 as before
+    let isStartPage = true; // this will be true only for the first page
+
+    // Loop through each dimension
+    quesData.forEach((dimension, dimIndex) => {
+        const dimensionName = dimension.dimensionName || `Competency ${dimIndex + 1}`;
+        const questions = dimension.questions || [];
+
+        // Pagination logic within this dimension
+        let questionIndex = 0;
+        while (questionIndex < questions.length) {
+            const isFirstPageOfDimension = questionIndex === 0; // first page of current dimension
+            const questionsPerPage = isFirstPageOfDimension ? 4 : 5;
+            const startIdx = questionIndex;
+            const endIdx = Math.min(startIdx + questionsPerPage, questions.length);
+
+            // Create a new page
+            const pageDiv = createPageStructure(currentPageNumber, isFirstPageOfDimension, dimensionName, isStartPage);
+            container.appendChild(pageDiv);
+
+            const table = pageDiv.querySelector('#questionsTable_' + pageNum);
+
+            // Populate questions for this page
+            for (let i = startIdx; i < endIdx; i++) {
+                const q = questions[i];
+
+                const row = document.createElement("tr");
+                row.style.backgroundColor = (i - startIdx) % 2 === 0 ? "#b2c5e4b5" : "#ffffff";
+
+                // Number
+                const numberCell = document.createElement("td");
+                numberCell.innerText = i + 1;
+                numberCell.style.cssText = "padding: 10px; border-bottom: 1px solid #ddd; text-align: center;";
+                row.appendChild(numberCell);
+
+                // Question text
+                const questionCell = document.createElement("td");
+                questionCell.innerText = q.questionText;
+                questionCell.style.cssText = `
+                    padding: 10px;
+                    border-bottom: 1px solid #ddd;
+                    font-weight: normal;
+                    white-space: normal;
+                    word-wrap: break-word;
+                    max-width: 300px;
+                `;
+                row.appendChild(questionCell);
+
+                // Chart cell
+                const chartCell = document.createElement("td");
+                chartCell.style.cssText = "padding: 10px; border-bottom: 1px solid #ddd;";
+                const chartDiv = document.createElement("div");
+                chartDiv.id = `chart_${dimIndex}_${i}`;
+                chartDiv.style.width = "250px";
+                chartDiv.style.height = "150px";
+                chartCell.appendChild(chartDiv);
+                row.appendChild(chartCell);
+
+                // Stats table
+                const statsCell = document.createElement("td");
+                const innerTable = document.createElement("table");
+                innerTable.style.borderCollapse = "collapse";
+                innerTable.style.textAlign = "center";
+
+                // Header row
+                const headerRow = document.createElement("tr");
+                ["", "AVG", "HI", "LO", "N"].forEach(text => {
+                    const th = document.createElement("td");
+                    th.innerText = text;
+                    th.style.fontWeight = "bold";
+                    th.style.padding = "0 10px";
+                    headerRow.appendChild(th);
+                });
+                innerTable.appendChild(headerRow);
+
+                // Respondent rows
+                q.respondentTypes.forEach(rt => {
+                    const tr = document.createElement("tr");
+
+                    const typeCell = document.createElement("td");
+                    typeCell.innerText = rt.respondentType;
+                    typeCell.style.fontWeight = "500";
+                    typeCell.style.padding = "0 10px";
+                    tr.appendChild(typeCell);
+
+                    const avgCell = document.createElement("td");
+                    avgCell.innerText = rt.averageScore;
+                    avgCell.style.padding = "0 10px";
+                    tr.appendChild(avgCell);
+
+                    const hiCell = document.createElement("td");
+                    hiCell.innerText = rt.highScore;
+                    hiCell.style.padding = "0 10px";
+                    tr.appendChild(hiCell);
+
+                    const loCell = document.createElement("td");
+                    loCell.innerText = rt.lowScore;
+                    loCell.style.padding = "0 10px";
+                    tr.appendChild(loCell);
+
+                    const nCell = document.createElement("td");
+                    nCell.innerText = rt.responses.length;
+                    nCell.style.padding = "0 10px";
+                    tr.appendChild(nCell);
+
+                    innerTable.appendChild(tr);
+                });
+
+                // Overall row
+                const totalAvg = (q.respondentTypes.reduce((sum, rt) => sum + rt.averageScore, 0) / q.respondentTypes.length).toFixed(1);
+                const maxHi = Math.max(...q.respondentTypes.map(rt => rt.highScore));
+                const minLo = Math.min(...q.respondentTypes.map(rt => rt.lowScore));
+                const totalN = q.respondentTypes.reduce((sum, rt) => sum + rt.responses.length, 0);
+
+                const totalRow = document.createElement("tr");
+                ["Overall", totalAvg, maxHi, minLo, totalN].forEach(val => {
+                    const td = document.createElement("td");
+                    td.innerText = val;
+                    td.style.fontWeight = "bold";
+                    td.style.padding = "0 10px";
+                    totalRow.appendChild(td);
+                });
+                innerTable.appendChild(totalRow);
+
+                statsCell.appendChild(innerTable);
+                statsCell.style.cssText = "padding: 10px; border-bottom: 1px solid #ddd;";
+                row.appendChild(statsCell);
+
+                table.appendChild(row);
+
+                // Draw chart
+                const chartData = q.respondentTypes.map(rt => [rt.respondentType, rt.averageScore]);
+                drawBarChart(`chart_${dimIndex}_${i}`, chartData, colors);
+            }
+
+            // After the very first page is added, mark isStartPage false
+            if (isStartPage) isStartPage = false;
+
+            // Move to next question set
+            questionIndex = endIdx;
+            pageNum++;
+            currentPageNumber++;
+        }
+    });
+}
+
+    function createPageStructure(pageNumber, isFirstPageOfDimension, dimensionName, isStartPage) {
+        const pageDiv = document.createElement('div');
+        pageDiv.className = 'page';
+        pageDiv.style.cssText = 'background-color: #fffefe; min-height: 100vh; padding: 30px 0; position: relative; page-break-after: always;';
+
+        const firstName = senderDetail?.firstName || '';
+        const lastName = senderDetail?.lastName || '';
+        const logoSrc = companyDetail?.pdfConfig?.logo360Degree || '';
+
+        pageDiv.innerHTML = `
+            <!-- Header Section -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding: 0 100px;">
+                <div style="color: #666; font-size: 18px; display: flex; flex-direction: column; gap: 10px;">
+                    <div>${completionDate}</div>
+                    <div>${firstName} ${lastName}</div>
+                </div>
+                <div>
+                    <img src="${mediaUrl}${logoSrc}" alt="Logo" style="max-width: 85px;">
+                </div>
+            </div>
+
+            <!-- Competency Summary -->
+            <div style="background-color: #5b749f; padding: 30px 100px;">
+                <h2 style="color: white; font-size: 26px; line-height:36px; font-weight: 600; margin-bottom: 10px;">
+                ${isStartPage ? `Individual Review Items – Enhanced` : `Individual Review Items – Enhanced (Continued)`}</h2>
+                ${isStartPage ? `<p style="color: white; margin-bottom: 15px;">
+                    This report shows average ratings for each individual item in the review segmented by each rater
+                    group. The HIGH and LOW columns present the highest and lowest ratings submitted by each
+                    rater group for a given review item. The N column shows the number of responses submitted in a
+                    given rater group for a particular item.
+                </p>` : ``}
+            </div>
+
+            <!-- Dimension Section -->
+            <div style="background-color: white; margin-bottom: 30px;">
+                <div style="color: #5b749f; padding: 20px 15px 10px 0px; margin-bottom: 20px; border-radius: 4px; font-weight: 600; font-size: 16px;">
+                    ${dimensionName}
+                </div>
+
+                <table style="width: 100%; border-collapse: collapse;" id="questionsTable_${pageNumber - 6}">
+                    <!-- Questions will be inserted here -->
+                </table>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer " style="text-align: center; padding: 30px 50px; background-color: #5b749f; color: white; display: flex; align-items: center; justify-content: space-between; font-size: 12px; width: 100%; bottom: 0; left: 0; right: 0;">
+                Ranjana
+            </div>
+        `;
+        return pageDiv;
+    }
+
+    function createPageStructure(pageNumber, isFirstPage, dimensionName, isStartPage) {
+        const pageDiv = document.createElement('div');
+        pageDiv.className = 'page';
+        pageDiv.style.cssText = 'background-color: #fffefe; min-height: 100vh; padding: 30px 0; position: relative; page-break-after: always;';
+
+        const firstName = senderDetail?.firstName || '';
+        const lastName = senderDetail?.lastName || '';
+        const logoSrc = companyDetail?.pdfConfig?.logo360Degree || '';
+
+        pageDiv.innerHTML = `
+            <!-- Header Section -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding: 0 100px;">
+                <div style="color: #666; font-size: 18px; display: flex; flex-direction: column; gap: 10px;">
+                    <div>${completionDate}</div>
+                    <div>${firstName} ${lastName}</div>
+                </div>
+                <div>
+                    <img src="${mediaUrl}${logoSrc}" alt="Logo" style="max-width: 85px;">
+                </div>
+            </div>
+
+            <!-- Competency Summary -->
+            <div style="background-color: #5b749f; padding: 30px 100px;">
+                <h2 style="color: white; font-size: 26px; line-height:36px; font-weight: 600; margin-bottom: 10px;">
+                ${isStartPage ? `Individual Review Items – Enhanced` : `Individual Review Items – Enhanced (Continued)`}</h2>
+                ${isStartPage ? `<p style="color: white; margin-bottom: 15px;">
+                    This report shows average ratings for each individual item in the review segmented by each rater
+                    group. The HIGH and LOW columns present the highest and lowest ratings submitted by each
+                    rater group for a given review item. The N column shows the number of responses submitted in a
+                    given rater group for a particular item.
+                </p>` : ``}
+            </div>
+
+            <!-- Dimension Section -->
+            <div style="background-color: white; margin-bottom: 30px;">
+                <div style="color: #5b749f; padding: 10px 15px; margin-bottom: 20px; border-radius: 4px; font-weight: 600; font-size: 16px;">
+                    ${dimensionName}
+                </div>
+
+                <table style="width: 100%; border-collapse: collapse;" id="questionsTable_${pageNumber - 6}">
+                    <!-- Questions will be inserted here -->
+                </table>
+            </div>
+        `;
+        return pageDiv;
+    }
+
+    function drawBarChart(containerId, dataArray, colors) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            // Add annotation (score) column
+            const data = google.visualization.arrayToDataTable([
+                ["Rater", "Score", { role: "style" }, { role: "annotation" }],
+                ...dataArray.map((item, i) => [item[0], item[1], colors[i], item[1].toFixed(1)])
+            ]);
+
+            const options = {
+                legend: { position: "none" },
+                vAxis: { minValue: 0, maxValue: 7 },
+                chartArea: { left: 80, width: "70%", backgroundColor:"transparent" },
+                backgroundColor:"transparent",
+                annotations: {
+                    alwaysOutside: true,
+                    textStyle: {
+                        fontSize: 12,
+                        color: "#000"
+                    }
+                }
+            };
+
+            const chart = new google.visualization.BarChart(container);
+            chart.draw(data, options);
+        }
+
+
+
+    function populateOpenEndQuestions(){
+        let subjectName = `${senderDetail?.firstName || ''} ${senderDetail?.lastName || ''}`.trim();
+        // Run setup after DOM is loaded
+        document.addEventListener('DOMContentLoaded', setupRunningHeaderFooter);
+
+
+        const container = document.getElementById("quesContainer");
+
+        // Build dynamic content
+       let html = "";
+
+        openEndQues.forEach((question) => {
+            let questionText = question.questionText;
+
+            // Replace pronouns (case-insensitive)
+            questionText = questionText
+            .replace(/\byours\b/gi, `${subjectName}'s`)
+            .replace(/\byour\b/gi, `${subjectName}'s`)
+            .replace(/\byou\b/gi, subjectName);
+          html += `
+            <div class="ques_section_inner" style="margin: 0px 100px; margin-top:40px;">
+              <div style="border:1px solid #c8d6ebd1">
+
+                <!-- Question Header -->
+                <div style="background-color: #5b749f; color: white; padding: 15px 10px; font-size: 16px; font-weight: 600;">
+                  ${questionText}
+                </div>
+          `;
+
+        question.answers.forEach((ans) => {
+          html += `
+            <div style="padding-bottom: 5px;">
+              <h4 style="color: #333; font-size: 14px; font-weight: 600; margin-bottom: 10px; background-color: #b2c5e4b5; padding: 10px;">
+                ${ans.respondentType}
+              </h4>
+              <ul style="margin-left: 40px; color: #333; line-height: 1.6;">
+                <li>${ans.answer}</li>
+              </ul>
+            </div>
+          `;
+        });
+
+        html += `
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+        }
+
+    </script>
+    
+</body>
+
+</html>

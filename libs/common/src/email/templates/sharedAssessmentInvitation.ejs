@@ -1,0 +1,93 @@
+<html>
+
+<head>
+    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300&display=swap" rel="stylesheet" />
+</head>
+
+<body style="background-color: #f7f7f7 !important">
+    <table cellpadding="0" cellspacing="0" align="center" border="0" style="
+        max-width: 610px;
+        width: 100%;
+        margin: auto;
+        padding: 0;
+        background-color: #f7f7f7 !important;
+        color: #a4a4a4 !important;
+        font-family: 'Poppins', sans-serif !important;
+      ">
+        <tbody>
+            <tr>
+                <td>
+                    <table align="center" cellpadding="0" cellspacing="0" border="0" style="
+                max-width: 610px;
+                width: 100%;
+                background-color: #5c739d;
+                text-align: center;
+                padding: 10px 0;
+                border-radius: 8px 8px 0 0;
+              ">
+                        <tr>
+                            <td>
+                                <img style="width: 65px" src="<%=mediaUrl%>media/hwh.png" alt="Logo" />
+                                <h4 style="
+                      margin: 0;
+                      color: #ffffff;
+                      letter-spacing: 2px;
+                      font-size: 30px;
+                      text-align: center;
+                      font-weight: 800;
+                    ">
+                                    360 Degree Assessment Invitation 
+                                </h4>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <div style="padding: 20px; background-color: #ffffff">
+                        <h3 style="font-size: 18px; font-weight: 600; color: #5c739d">
+                            Dear <%= userName %>,
+                        </h3>
+
+                        <p style="
+    color: #000;
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 22px;
+  ">
+                        </p>
+
+      <!-- NEW CONTENT START -->
+     <p style="color: #000;font-weight: 500;font-size: 13px;line-height: 22px;">
+        You have been invited by <%= senderName %> to provide confidential feedback as part of their HAPPY WHOLE HUMAN® 360 Assessment—an evidence-based reflection tool developed by Dr. Lisa Leit.
+    </p>
+     <p style="color: #000;font-weight: 500;font-size: 13px;line-height: 22px;">
+        Your perspective will help <%= senderName %> better understand their strengths, blind spots, and opportunities for growth across multiple dimensions of holistic wellness and interpersonal effectiveness.
+    </p>
+     <p style="color: #000;font-weight: 500;font-size: 13px;line-height: 22px;">
+        The assessment includes <%=totalQuestions %> statements and takes about 10–15 minutes to complete. Your responses are completely confidential and will be combined anonymously with feedback from others.
+    </p>
+    <p style="color: #000;font-weight: 600;font-size: 14px;line-height: 22px;margin-top: 15px;">
+        To begin, please click the secure link below:<br/><br/>
+        <a href="<%= inviteUrl %>" style="display: inline-block;padding: 10px 20px;background-color: #5c739d;color: #fff;text-decoration: none;font-weight: bold;border-radius: 5px;margin-bottom: 10px;" target="_blank">
+            Take Assessment
+        </a>
+     </p>
+    <p style="color: #000;font-weight: 500;font-size: 13px;line-height: 22px;">
+        Please complete your feedback by <%= expiryDate %>. Your honest, thoughtful input will help create a valuable foundation for <%= senderName %>’s ongoing development.
+    </p>
+    <p style="color: #000;font-weight: 500;font-size: 13px;line-height: 22px;">
+        If you have any questions or technical issues, contact support@happywholehuman.com.<br/>
+         For information about confidentiality and data protection, please review our  <a href="https://www.happywholehuman.com/terms-and-conditions" >Terms and Conditions</a>.
+    </p>
+
+    <p style="color: #000;font-weight:600;font-size:13px;line-height:22px;">
+     With gratitude,<br/>
+     The HAPPY WHOLE HUMAN® Team<br/>
+     “Together, we empower meaningful, measurable, and lasting growth.”<br/>
+    </p>
+    <img style="width: 150px" src="<%= mediaUrl ?? '' %>media/happy-logo.png" alt="Happy Whole Human" />
+                        

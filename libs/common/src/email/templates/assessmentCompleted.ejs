@@ -1,0 +1,137 @@
+<html>
+
+<head>
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300&display=swap" rel="stylesheet" />
+</head>
+
+<body style="background-color: #f7f7f7 !important">
+  <table cellpadding="0" cellspacing="0" align="center" border="0" style="
+        max-width: 610px;
+        width: 100%;
+        margin: auto;
+        padding: 0;
+        background-color: #f7f7f7 !important;
+        color: #a4a4a4 !important;
+        font-family: 'Poppins', sans-serif !important;
+      ">
+    <tbody>
+      <tr>
+        <td>
+          <table align="center" cellpadding="0" cellspacing="0" border="0" style="
+                max-width: 610px;
+                width: 100%;
+                background-color: #5c739d;
+                text-align: center;
+                padding: 10px 0;
+                border-radius: 8px 8px 0 0;
+              ">
+            <tr>
+              <td>
+                <img style="width: 65px" src="<%=mediaUrl%>media/hwh.png" alt="Logo" />
+                <h4 style="
+                      margin: 0;
+                      color: #ffffff;
+                      letter-spacing: 2px;
+                      font-size: 30px;
+                      text-align: center;
+                      font-weight: 800;
+                    ">
+                  Assessment Completed!
+                </h4>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <div style="padding: 20px; background-color: #ffffff">
+            <h3 style="font-size: 18px; font-weight: 600; color: #5c739d">
+              Dear <%= user_name %>,
+            </h3>
+
+            <p style="
+    color: #000;
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 22px;
+  ">
+            </p>
+
+            <!-- NEW CONTENT START -->
+            <p style="
+    color: #000;
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 22px;
+  ">
+              Thanks for completing your <strong>
+                <%= assessment_name %>!
+              </strong><br />
+
+            </p>
+
+            <p style="
+    color: #000;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 22px;
+    margin-top: 15px;
+  ">
+              Next Steps:
+            </p>
+
+            <ol style="
+    padding-left: 20px;
+    color: #000;
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 22px;
+  ">
+              <li style="margin-bottom: 10px">
+                <strong>
+                  Book a Free 15-minute Coaching Call to Interpret Your
+                  Results and Improve Your Life
+                </strong><br />
+                For help interpreting your results and to learn how <b>
+                  <%= assessment_name ?? '' %>
+                </b>Coaching might improve your
+                life, click the "Schedule Appointment" button below to book a
+                free 15-minute Zoom call with a <b>
+                  <%= company_name ?? '' %>
+                </b> coach to
+                go over your results.<br /><br />
+                <a href="<%= login_url %>" style="
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: #5c739d;
+        color: #fff;
+        text-decoration: none;
+        font-weight: bold;
+        border-radius: 5px;
+        margin-bottom: 10px;
+      " target="_blank">
+                  Schedule Appointment
+                </a>
+              </li>
+              <li>
+                <strong>
+                  <a href="http://www.happywholehuman.com/" style="color: blue;">Click here</a> for additional <%=
+                    company_name %> offerings</strong>,
+                to access the coaching, consulting, and Self-hypnosis Mp3s
+                that correspond to the dimensions in this test. You may
+                measure your growth over time as you increasingly improve your
+                relationship with yourself and with others. You can use each test
+                as a benchmark and eventually a road map to integrative
+                holistic wellness.
+              </li>
+            </ol>
+
+
+            <p style="color: #5c739d; font-size: 15px; font-weight: 600">
+              Best Regards,
+            </p>
+            <img style="width: 150px" src="<%= mediaUrl ?? '' %>media/happy-logo.png" alt="Happy Whole Human" />
+            <!-- Footer is in partial/footer.ejs -->

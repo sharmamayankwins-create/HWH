@@ -1,0 +1,106 @@
+<html>
+
+<head>
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300&display=swap" rel="stylesheet" />
+</head>
+
+<body style="background-color: #f7f7f7 !important">
+  <table cellpadding="0" cellspacing="0" align="center" border="0" style="
+        max-width: 610px;
+        width: 100%;
+        margin: auto;
+        padding: 0;
+        background-color: #f7f7f7 !important;
+        color: #a4a4a4 !important;
+        font-family: 'Poppins', sans-serif !important;
+      ">
+    <tbody>
+      <!-- Header Section -->
+      <tr>
+        <td>
+          <table align="center" cellpadding="0" cellspacing="0" border="0" style="
+                max-width: 610px;
+                width: 100%;
+                background-color: #5c739d;
+                text-align: center;
+                padding: 10px 0;
+                border-radius: 8px 8px 0 0;
+              ">
+            <tr>
+              <td>
+                <img style="width: 65px" src="<%=mediaUrl%>media/hwh.png" alt="Logo" />
+                <h4 style="
+                      margin: 0;
+                      color: #ffffff;
+                      letter-spacing: 2px;
+                      font-size: 26px;
+                      text-align: center;
+                      font-weight: 800;
+                    ">
+                  Assessment Invitation
+                </h4>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+
+      <!-- Body Section -->
+      <tr>
+        <td>
+          <div style="padding: 20px; background-color: #ffffff">
+            <h3 style="font-size: 18px; font-weight: 600;margin:0 0 10px; color: #5c739d">
+              Dear Client,
+            </h3>
+
+            <p style="
+                  color: #000;
+                  font-weight: 500;
+                  font-size: 14px;
+                  line-height: 22px;
+                ">
+              You have been added to the team "<strong>
+                <%= teamName %>"
+              </strong>.
+            </p>
+
+            <p style="color: #000; font-size: 14px; line-height: 22px">
+              You are invited to complete the <%= assessmentName %>.
+            </p>
+            <p style="color: #000; font-size: 14px; line-height: 22px">
+              Please log in to the <b>
+                <%= company_name %>
+              </b> portal using the button below and click on the Assessments tab to get started.
+            </p>
+
+            <div style="margin: 20px 0">
+              <a href="<%= login_url %>" style="
+                    display: inline-block;
+                    padding: 10px 20px;
+                    background-color: #5c739d;
+                    color: #fff;
+                    text-decoration: none;
+                    font-weight: bold;
+                    border-radius: 5px;
+                  " target="_blank">
+                Login to Portal
+              </a>
+            </div>
+
+            <p style="color: #000; font-size: 13px; line-height: 22px">
+              If you have any questions or need assistance, feel free to reach
+              out to us at <b>
+                <%= company_email %>.
+            </p>
+
+            <p style="color: #5c739d; font-size: 15px; font-weight: 600">
+              Best Regards,
+            </p>
+
+            <img style="width: 150px" src="<%= mediaUrl ?? '' %>media/happy-logo.png" alt="Happy Whole Human" />
+          </div>
+        </td>
+      </tr>
+
+      <!-- Footer is in partial/footer.ejs -->

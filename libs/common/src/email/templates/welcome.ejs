@@ -1,0 +1,63 @@
+<html>
+
+<head>
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+</head>
+
+<body data-new-gr-c-s-check-loaded="14.993.0" data-gr-ext-installed="" style="background-color:#f7f7f7 !important;">
+    <table cellpadding="0" cellspacing="0" align="center" border="0" style="max-width:610px;width:100%;margin:auto;padding:0;background-color:#f7f7f7 !important;color:#a4a4a4 !important;overflow:hidden;font-family: 'Poppins', sans-serif !important; ">
+        <tbody>
+            <tr>
+                <td>
+                    <table align="center" valign="middle" cellpadding="0" cellspacing="0" border="0" style="max-width:610px;width:100%;overflow:hidden;margin:0 auto;padding:0;background-color:#5c739d;text-align:center;padding: 10px 0; border-radius: 8px 8px 0 0;">
+                        <tbody style="color:#757575;">
+                            <tr>
+                                <td>
+                                    <img style="width:65px; " src="<%= mediaUrl%>media/hwh.png" alt="image" class="CToWUd a6T" tabindex="0">
+                                    <div class="a6S" dir="ltr" style="opacity: 0.01; left: 846px; top: 119px;">
+                                        <div id=":18l" class="T-I J-J5-Ji aQv T-I-ax7 L3 a5q" role="button" tabindex="0" aria-label="Download attachment " data-tooltip-class="a1V" data-tooltip="Download">
+                                            <div class="aSK J-J5-Ji aYr" style="color: #5c739d;"></div>
+                                        </div>
+                                    </div>
+                                    <h4 style="margin: 0;color:#FFFFFF;letter-spacing: 2px; font-size: 35px;text-align: center; font-weight: 800; font-family: 'Poppins', sans-serif;">Welcome</h4>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div style="margin:0 0; padding:20px; background-color: #ffffff; border-radius: 0 0 0 0;">
+                        <h3 style="font-size:18px; font-weight: 600; margin:0 0 10px;color: #5c739d">Dear <%= name %>,</h3>
+                        <p style="color:#000;margin:0 0 10px; font-weight: 500;  line-height: 22px; font-size: 13px;">You have been added to the <%= company_name%> platform.   
+                            Your account has been successfully created, and you’re now ready to start exploring everything our app has to offer.
+                        </p>
+                        <h4 style="color:#000; margin:0 0 10px ; font-size: 16px; font-weight: 600;">Here’s What You Can Do Next:</h4>
+                      <p style="color:#000; margin:0 0 20px; font-weight:500; line-height:22px; font-size:13px; font-family: 'Poppins', sans-serif;">
+                        <strong>Account Details:</strong><br/>
+                        <strong>Email:</strong> <%= email %><br/>
+                        <strong>Password:</strong> <%= password %>
+                        </p>
+                        <div style="font-size:13px; font-family: 'Poppins', sans-serif; color:#000; font-weight:600; margin-bottom:20px;">
+                            <a href="<%= login_url %>" target="_blank"
+                                style="display:inline-block; vertical-align:middle; padding:10px 20px; margin-left:10px; color:#fff; background-color:#5c739d; border-radius:5px; text-decoration:none; font-weight:600; font-size:14px; font-family: 'Poppins', sans-serif;">
+                                Log In
+                            </a>                
+                        </div>       
+                        <p style="color:#000;margin:0 0 20px; font-weight: 500;  line-height: 22px; font-size: 13px;">You can now log in to your account using your email and password. This will give you full access to the <%= company_name%> app, your personalized companion to help you achieve goals and improve your personal, professional, and relationship health in meaningful, measurable, and lasting ways.
+                        </p>
+                        <p style="color:#000; margin:0 0 10px; font-weight: 500;  line-height: 22px; font-size: 13px;">
+                            Have questions? We’re here to help!  <br>
+                            <br> If you need any assistance, please contact us at <strong><%=company_email%></strong> and our team will be glad to support you.
+                        </p>                    
+                        </p>
+                        <p style="color:#5c739d; margin:10px 0 5px;font-size: 15px; font-weight: 600;">Best Regards,</p>
+                        <img style="width:150px;" src="<%= mediaUrl%>media/happy-logo.png" alt="image" class="CToWUd a6T" tabindex="0">
+                    </div>
+                </td>
+            </tr>
+            
+      <!-- Footer is in partial/footer.ejs -->

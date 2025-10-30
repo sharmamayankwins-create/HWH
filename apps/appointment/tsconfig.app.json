@@ -1,0 +1,14 @@
+{
+// Extend the base TypeScript configuration
+"extends": "../../tsconfig.json",
+"compilerOptions": {
+// Disable declaration file generation
+"declaration": false,
+// Specify output directory for compiled files
+"outDir": "../../dist/apps/appointment"
+},
+// Include all source files
+"include": ["src/**/*"],
+// Exclude node_modules, build outputs, and test files
+"exclude": ["node_modules", "dist", "test", "**/*spec.ts"]
+}

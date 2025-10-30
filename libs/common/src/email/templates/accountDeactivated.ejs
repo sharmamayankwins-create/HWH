@@ -1,0 +1,96 @@
+<html>
+
+<head>
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+</head>
+
+<body style="background-color: #f7f7f7 !important">
+  <table cellpadding="0" cellspacing="0" align="center" border="0" style="
+        max-width: 610px;
+        width: 100%;
+        margin: auto;
+        padding: 0;
+        background-color: #f7f7f7 !important;
+        color: #a4a4a4 !important;
+        font-family: 'Poppins', sans-serif !important;
+      ">
+    <tbody>
+      <tr>
+        <td>
+          <table align="center" valign="middle" cellpadding="0" cellspacing="0" border="0" style="
+                max-width: 610px;
+                width: 100%;
+                overflow: hidden;
+                margin: 0 auto;
+                padding: 0;
+                background-color: #5c739d;
+                text-align: center;
+                padding: 10px 0;
+                border-radius: 8px 8px 0 0;
+              ">
+            <tbody>
+              <tr>
+                <td>
+                  <img style="width: 65px" src="<%= mediaUrl%>media/hwh.png" alt="image" />
+                  <h4 style="
+                        margin: 0;
+                        color: #ffffff;
+                        letter-spacing: 2px;
+                        font-size: 35px;
+                        text-align: center;
+                        font-weight: 800;
+                      ">
+                    Account Deactivated
+                  </h4>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <div style="
+                padding: 20px;
+                background-color: #ffffff;
+                border-radius: 0 0 0 0;
+              ">
+            <h3 style="
+                  font-size: 18px;
+                  font-weight: 600;
+                  margin: 0 0 10px;
+                  color: #5c739d;
+                ">
+              Dear <%= name %>,
+            </h3>
+            <p style="
+                  color: #000;
+                  margin: 0 0 10px;
+                  font-weight: 500;
+                  line-height: 22px;
+                  font-size: 13px;
+                ">
+              We would like to inform you that your account has been
+              deactivated in our system. If you believe this action was taken
+              in error or if you have any questions regarding this
+              deactivation, please feel free to reach out to us at
+              <strong>
+                <%=company_email%>
+              </strong>.
+            </p>
+
+            <p style="
+                  color: #5c739d;
+                  margin: 10px 0 5px;
+                  font-size: 15px;
+                  font-weight: 600;
+                ">
+              Best Regards,
+            </p>
+            <img style="width: 150px" src="<%= mediaUrl%>media/happy-logo.png" alt="image" />
+          </div>
+        </td>
+      </tr>
+      <!-- Footer is in partial/footer.ejs -->
